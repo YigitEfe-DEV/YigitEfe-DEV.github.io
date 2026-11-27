@@ -17,7 +17,7 @@ GitHub Pages automatically publishes `main` to `efeyigit.me` thanks to the `CNAM
 
 These live outside the Vite build. Re-apply them after the next `dist/` sync:
 
-- `assets/battle.js`: ASCII samurai duel rendered on a fixed canvas behind the page (vector scene converted to characters each frame). Honours `prefers-reduced-motion`, pauses in hidden tabs, and dims on scroll.
-- `assets/theme.css`: self-hosted Geist / Geist Mono (`assets/fonts/`, SIL OFL), typography overrides, hero layout (copy left, duel right on wide screens), private-repo card fixes.
+- `assets/battle.js`: ASCII samurai duel on a fixed canvas behind the page. The vector scene is sampled at sub-cell resolution and each cell gets the glyph whose shape matches best. 15 s story: three exchanges, an iai pass, one fighter falls, the victor sheathes. Cached backdrop layer + per-frame fighter layer. Honours `prefers-reduced-motion`, pauses in hidden tabs, dims on scroll.
+- `assets/theme.css`: self-hosted Space Grotesk / JetBrains Mono (`assets/fonts/`, SIL OFL), typography overrides, hero layout (copy left, duel right on wide screens), private-repo card fixes.
 - `index.html` links both files and preloads the fonts. Google Fonts is no longer used.
 - Section videos (`/media/*`) were removed. Private repositories render as non-link cards. Repo stats were refreshed from the GitHub API (27 Nov 2026).
