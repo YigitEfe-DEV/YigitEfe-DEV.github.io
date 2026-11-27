@@ -1,0 +1,160 @@
+/* Theme layer on top of the built stylesheet:
+   self-hosted Geist / Geist Mono, the ASCII duel background, and fixes. */
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/assets/fonts/geist-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/assets/fonts/geist-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/assets/fonts/geist-mono-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/assets/fonts/geist-mono-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --accent: #e2483a;
+  --tracking-headline: -0.035em;
+  --tracking-display: -0.05em;
+  --lh-display: 0.95;
+  --lh-headline: 1;
+}
+
+/* ---------- background ---------- */
+.battle-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+body { background-color: #000; font-weight: 400; }
+#root { z-index: 1; }
+.media-fade { display: none; }
+
+.hero__scrim { background: radial-gradient(58% 46% at 50% 42%, #000000e6, #0000008c 60%, #0000 88%); }
+.cta__scrim { background: radial-gradient(55% 55%, #000000e0, #00000080 60%, #0000 86%); }
+.process__inner::before,
+.stats__inner::before {
+  content: "";
+  position: absolute;
+  inset: -3rem -2rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, #000000c7, #0000);
+  pointer-events: none;
+}
+
+.glass { background: #000000a6; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.glass-strong { background: #000000b3; }
+
+/* ---------- typography ---------- */
+h1, h2, h3, h4 {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: var(--tracking-headline);
+}
+.hero__title {
+  font-weight: 650;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-display);
+  font-size: clamp(2.75rem, 0.6rem + 6.6vw, 5.25rem);
+}
+.hero__title-word { margin-right: 0.22em; }
+.cta__title { font-weight: 650; letter-spacing: var(--tracking-display); line-height: var(--lh-display); }
+.section__title { letter-spacing: -0.04em; }
+.feature__title { letter-spacing: -0.035em; line-height: 1.02; }
+.process__step-title, .benefit__title { font-weight: 550; letter-spacing: -0.02em; }
+
+.hero__lead, .section__lead, .process__lead, .cta__lead, .feature__body,
+.process__step-body, .benefit__body, .repo__tagline, .about__copy p { font-weight: 400; }
+.hero__lead { color: #ffffffd9; }
+
+.about__copy p:first-child {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+/* mono for labels, metadata and numbers — matches the ASCII backdrop */
+.eyebrow, .hero__badge, .hero__strip-label, .panel__title, .feature__fact dt,
+.feature__tag, .filter-chip, .repo__foot, .repo__name, .stat__label,
+.process__step-index, .site-footer, .cta__links, code, kbd, samp, pre {
+  font-family: var(--font-mono);
+}
+.eyebrow, .hero__strip-label, .panel__title, .feature__fact dt, .stat__label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
+}
+.hero__badge { font-size: 0.8125rem; }
+.hero__badge-tag { background: var(--accent); color: #fff; font-family: var(--font-mono); }
+.process__step-index { font-style: normal; font-size: 0.875rem; color: var(--accent); letter-spacing: 0.06em; }
+.process__step-index::before { content: "["; color: #ffffff59; }
+.process__step-index::after { content: "]"; color: #ffffff59; }
+.stat__value { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.04em; }
+
+.hero__strip-item {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.9375rem;
+  color: #ffffffbf;
+  letter-spacing: 0;
+}
+.site-nav__brand {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+.site-nav__brand::after { content: "."; color: var(--accent); margin-left: -0.45rem; }
+
+.filter-chip[aria-pressed=true] { background: #fff; color: #000; }
+::selection { background: var(--accent); color: #fff; }
+
+/* ---------- fixes ---------- */
+.repo--private { cursor: default; }
+.repo--private .repo__arrow { display: none; }
+.repo--private:hover { transform: none; }
+
+/* ---------- hero layout: copy left, duel right (wide screens) ---------- */
+@media (width >= 1024px) {
+  .hero { text-align: left; }
+  .hero__inner { max-width: var(--content-max); }
+  .hero__inner > * { max-width: 38rem; }
+  .hero__title, .hero__lead, .hero__badge, .hero__strip-label { margin-inline: 0; }
+  .hero__title { font-size: clamp(3.5rem, 1rem + 4.6vw, 5.25rem); }
+  .hero__actions { justify-content: flex-start; }
+  .hero__strip { align-items: flex-start; margin-top: 5rem; }
+  .hero__strip-items { justify-content: flex-start; }
+  .hero__scrim { background: linear-gradient(90deg, #000000e6 0%, #000000b3 38%, #0000 62%); }
+}
