@@ -35,10 +35,10 @@
   let U = 300, CX = 0, GY = 0, LW = 1.6;
   let raf = 0, lastNow = 0, tl = 0, hold = 0, shake = 0, flash = 0, streak = 0;
   let atlas = [];
-  const fx = { sparks: [], blood: [], petals: [], gusts: [], trails: [[], []], pool: 0 };
+  const memo = new Map(); // sample pattern -> best glyph
+  const fx = { sparks: [], blood: [], petals: [], gusts: [], pool: 0 };
   const lerp = (a, b, t) => a + (b - a) * t;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   // ---------------- poses (facing right; units of U, relative to hip) ----------------
   // hand = grip position, blade = blade angle (deg, y down), fF/fB = foot x.
@@ -52,10 +52,10 @@
     block: pose({ hy: 0.04, lean: -4, hand: [0.18, -0.48], blade: -12, fB: -0.26 }),
     parry: pose({ hy: 0.03, lean: 0, hand: [0.22, -0.3], blade: -95, fB: -0.26 }),
     thrust: pose({ hx: 0.05, hy: 0.07, lean: 22, hand: [0.45, -0.22], blade: -4, fF: 0.44, fB: -0.36 }),
-    waki: pose({ hy: 0.05, lean: -6, hand: [-0.02, -0.12], blade: 165, fF: 0.22, fB: -0.28 }),
+    waki: pose({ hy: 0.05, lean: -6, hand: [-0.02, -0.12], blade: -195, fF: 0.22, fB: -0.28 }),
     sweep: pose({ hx: 0.04, hy: 0.07, lean: 18, hand: [0.4, -0.24], blade: -10, fF: 0.4, fB: -0.32 }),
     recoil: pose({ hx: -0.04, lean: -10, hand: [0.16, -0.16], blade: -55, fF: 0.12, fB: -0.32 }),
-    dash: pose({ hx: 0.03, hy: 0.09, lean: 34, hand: [0.1, -0.06], blade: 162, fF: 0.4, fB: -0.42 }),
+    dash: pose({ hx: 0.03, hy: 0.09, lean: 34, hand: [0.1, -0.06], blade: -198, fF: 0.4, fB: -0.42 }),
     passEnd: pose({ hx: 0.05, hy: 0.1, lean: 18, hand: [0.44, -0.16], blade: -2, fF: 0.48, fB: -0.45 }),
     stagger: pose({ hx: 0.0, hy: 0.08, lean: -8, hand: [0.3, -0.04], blade: 30, fF: 0.42, fB: -0.38 }),
     kneel: pose({ hy: 0.27, lean: -4, hand: [0.2, 0.0], blade: 70, fF: 0.24, fB: -0.1 }),
@@ -84,14 +84,40 @@
   ];
   const CLASHES = [2.36, 3.98, 4.66, 5.4, 5.66, 5.92];
   const CUT = 8.95, WOUND = 9.75;
+  let CURVE_A = null, CURVE_B = null; // built lazily (P must exist)
 
-  function sample(track, t) {
+  // Motion curves: every pose parameter is a piecewise cubic Hermite curve
+  // through its keyframes. Tangents follow the neighbouring slopes
+  // (harmonic mean, zero at reversals), so movement flows through a key
+  // instead of stopping dead at each one, and never overshoots a pose.
+  const PARAMS = ["x", "hx", "hy", "lean", "h0", "h1", "blade", "fF", "fB", "tilt", "blen"];
+  function buildCurves(track) {
+    const T = track.map((k) => k[0]);
+    const V = PARAMS.map((name) => track.map(([, p, x]) => (name === "x" ? x : name === "h0" ? P[p].hand[0] : name === "h1" ? P[p].hand[1] : P[p][name])));
+    const M = V.map((v) => v.map((_, k) => {
+      if (k === 0 || k === v.length - 1) return 0;
+      const h0 = T[k] - T[k - 1], h1 = T[k + 1] - T[k];
+      if (h0 < 0.05 || h1 < 0.05) return 0; // teleports (loop reset)
+      const d0 = (v[k] - v[k - 1]) / h0, d1 = (v[k + 1] - v[k]) / h1;
+      return d0 * d1 <= 0 ? 0 : 2 / (1 / d0 + 1 / d1);
+    }));
+    return { T, V, M };
+  }
+  function sample(cv, t) {
+    const { T, V, M } = cv;
     let i = 0;
-    while (i < track.length - 2 && track[i + 1][0] <= t) i++;
-    const [t0, p0, x0] = track[i], [t1, p1, x1] = track[i + 1];
-    const k = ease(clamp((t - t0) / (t1 - t0), 0, 1));
-    const a = P[p0], b = P[p1], o = { x: lerp(x0, x1, k) };
-    for (const key in a) o[key] = Array.isArray(a[key]) ? [lerp(a[key][0], b[key][0], k), lerp(a[key][1], b[key][1], k)] : lerp(a[key], b[key], k);
+    while (i < T.length - 2 && T[i + 1] <= t) i++;
+    const h = T[i + 1] - T[i], s = clamp((t - T[i]) / h, 0, 1), s2 = s * s, s3 = s2 * s;
+    const a0 = 2 * s3 - 3 * s2 + 1, a1 = s3 - 2 * s2 + s, a2 = -2 * s3 + 3 * s2, a3 = s3 - s2;
+    const b0 = 6 * s2 - 6 * s, b1 = 3 * s2 - 4 * s + 1, b2 = -6 * s2 + 6 * s, b3 = 3 * s2 - 2 * s;
+    const o = {}, vel = {};
+    PARAMS.forEach((name, k) => {
+      const v = V[k], m = M[k];
+      o[name] = a0 * v[i] + a1 * h * m[i] + a2 * v[i + 1] + a3 * h * m[i + 1];
+      vel[name] = (b0 * v[i] + b1 * h * m[i] + b2 * v[i + 1] + b3 * h * m[i + 1]) / h;
+    });
+    o.hand = [o.h0, o.h1];
+    o.vel = vel;
     return o;
   }
 
@@ -106,8 +132,11 @@
 
   // Resolve a pose into world-space points (px). Everything is rotated by
   // `tilt` around the feet so a fighter can fall.
-  function rig(p, f, t, seed) {
-    const bob = Math.sin(t * 2.1 + seed) * 0.006;
+  const steps = [0, 0]; // per-fighter gait phase, advanced by distance travelled
+  function rig(p, f, t, seed, phase) {
+    const speed = Math.abs(p.vel.x + f * p.vel.hx); // U per second
+    const lift = clamp(speed * 0.045, 0, 0.07) * U;
+    const bob = Math.sin(t * 2.1 + seed) * 0.006 - Math.abs(Math.sin(phase * Math.PI)) * clamp(speed * 0.01, 0, 0.02);
     const hip = [CX + (p.x + f * p.hx) * U, GY - (0.46 - p.hy - bob) * U];
     const X = (x) => hip[0] + f * x * U, Y = (y) => hip[1] + y * U;
     const L = p.lean * D2R, s = Math.sin(L), c = Math.cos(L);
@@ -117,7 +146,8 @@
       neck: [X(s * 0.35), Y(-c * 0.35)],
       head: [X(s * 0.43), Y(-c * 0.43)],
       hand: [X(p.hand[0]), Y(p.hand[1])],
-      fF: [X(p.fF), GY], fB: [X(p.fB), GY],
+      fF: [X(p.fF), GY - lift * Math.max(0, Math.sin(phase * Math.PI))], fB: [X(p.fB), GY - lift * Math.max(0, -Math.sin(phase * Math.PI))],
+      speed, vx: (p.vel.x + f * p.vel.hx) * U,
     };
     const ang = f > 0 ? p.blade * D2R : Math.PI - p.blade * D2R;
     R.dir = [Math.cos(ang), Math.sin(ang)];
@@ -192,11 +222,13 @@
     disc(R.head, 0.062 * u);
     detail(at(0.44, -0.062), at(0.45, 0.06));
     limb(at(0.5, -0.02), at(0.53, -0.05), 0.026 * u);
-    const wind = (k, i) => Math.sin(t * 9 + k * 6 + seed + i * 1.7) * 0.03 * u * k;
+    const gust = 1 + clamp(R.speed * 0.5, 0, 1.2); // faster travel, longer and wilder tails
+    const td = Math.abs(R.vx) > 0.15 * U ? Math.sign(R.vx) : f; // tails trail the direction of travel
+    const wind = (k, i) => Math.sin(t * (9 + R.speed * 4) + k * 6 + seed + i * 1.7) * 0.03 * u * k * gust;
     for (let i = 0; i < 2; i++) {
       const o = at(0.445, -0.06);
       sx.strokeStyle = INK; sx.lineWidth = LW * 1.2; sx.beginPath(); sx.moveTo(o[0], o[1]);
-      for (let k = 0.2; k <= 1.001; k += 0.2) sx.lineTo(o[0] - f * k * 0.24 * u * (1 - i * 0.2), o[1] + k * (0.02 + i * 0.04) * u + wind(k, i));
+      for (let k = 0.2; k <= 1.001; k += 0.2) sx.lineTo(o[0] - td * k * 0.24 * u * gust * 0.8 * (1 - i * 0.2), o[1] + k * (0.02 + i * 0.04) * u / gust + wind(k, i));
       sx.stroke();
     }
 
@@ -211,14 +243,16 @@
     }
   }
 
-  function drawBlade(R) {
+  function drawBlade(R, col = "rgb(255,255,0)", from = 0) {
     if (R.blen < 0.05) return;
     // steel = R+G lit; slight curve (sori) toward the back edge
     const n = [-R.dir[1], R.dir[0]], len = Math.hypot(R.tip[0] - R.base[0], R.tip[1] - R.base[1]);
-    sx.strokeStyle = "rgb(255,255,0)"; sx.lineWidth = LW * 1.5; sx.lineCap = "round";
-    sx.beginPath(); sx.moveTo(R.base[0], R.base[1]);
+    sx.strokeStyle = col; sx.lineWidth = LW * 1.5; sx.lineCap = "round";
     const bow = -0.035 * len * R.f;
-    sx.quadraticCurveTo((R.base[0] + R.tip[0]) / 2 + n[0] * bow, (R.base[1] + R.tip[1]) / 2 + n[1] * bow, R.tip[0], R.tip[1]);
+    const cx = (R.base[0] + R.tip[0]) / 2 + n[0] * bow, cy = (R.base[1] + R.tip[1]) / 2 + n[1] * bow;
+    const q = (k) => [(1 - k) * (1 - k) * R.base[0] + 2 * (1 - k) * k * cx + k * k * R.tip[0], (1 - k) * (1 - k) * R.base[1] + 2 * (1 - k) * k * cy + k * k * R.tip[1]];
+    sx.beginPath();
+    for (let k = from; k <= 1.0001; k += 0.1) { const [x, y] = q(Math.min(1, k)); k === from ? sx.moveTo(x, y) : sx.lineTo(x, y); }
     sx.stroke();
   }
 
@@ -257,10 +291,15 @@
     sx.fillStyle = "rgb(0,0,95)"; sx.fillRect(0, GY, W, H - GY);
   }
 
-  function drawFighters(t, A, B, fade) {
+  function drawFighters(t, A, B, fade, ghosts) {
     resetBuffer();
     if (fade <= 0.01) return;
     sx.globalAlpha = fade;
+    // swing smear first, so bodies occlude it; brightness falls off with age
+    for (const [gA, gB, k] of ghosts) for (const [g, R] of [[gA, A], [gB, B]]) {
+      if (Math.hypot(g.tip[0] - R.tip[0], g.tip[1] - R.tip[1]) < U * 0.025 * k) continue; // slow: no smear
+      drawBlade(g, `rgb(255,${Math.round(205 - k * 14)},0)`, 0.4); // outer blade only: the tip sweeps, the hilt barely moves
+    }
     // the fallen fighter is drawn first so the victor stays in front
     for (const R of tl > WOUND ? [B, A] : [A, B]) { drawFighter(R, t, R === A ? 0 : 2.3); drawBlade(R); }
     sx.globalAlpha = 1;
@@ -271,7 +310,7 @@
     const gw = Math.ceil(CW), gc = document.createElement("canvas");
     gc.width = gw; gc.height = CH;
     const g = gc.getContext("2d", { willReadFrequently: true });
-    atlas = [];
+    atlas = []; memo.clear();
     for (const ch of GLYPHS) {
       g.fillStyle = "#000"; g.fillRect(0, 0, gw, CH);
       g.fillStyle = "#fff"; g.font = `${FONT}px ${MONO}`; g.textBaseline = "top"; g.fillText(ch, 0, 0);
@@ -366,8 +405,19 @@
     }
     const t = performance.now() / 1000;
     const fade = tl > 13.9 ? clamp(1 - (tl - 13.9) / 0.7, 0, 1) : tl < 0.5 ? tl / 0.5 : 1;
-    const A = rig(sample(TRACK_A, tl), 1, t, 0);
-    const B = rig(sample(TRACK_B, tl), -1, t, 2.3);
+    if (!CURVE_A) { CURVE_A = buildCurves(TRACK_A); CURVE_B = buildCurves(TRACK_B); }
+    const pA = sample(CURVE_A, tl), pB = sample(CURVE_B, tl);
+    if (!still && hold <= 0) for (const [k, pp] of [[0, pA], [1, pB]]) steps[k] += Math.abs(pp.vel.x) * dt * 2.6;
+    const A = rig(pA, 1, t, 0, steps[0]);
+    const B = rig(pB, -1, t, 2.3, steps[1]);
+    // motion blur: the same choreography sampled a few sub-frames back
+    const ghosts = [];
+    const fast = Math.abs(pA.vel.blade) + Math.abs(pB.vel.blade) > 120 || Math.abs(pA.vel.x) + Math.abs(pB.vel.x) > 1.2;
+    if (fade > 0.5 && fast) for (let k = 1; k <= 7; k++) {
+      const tg = tl - k * 0.008;
+      if (tg <= 0) break;
+      ghosts.push([rig(sample(CURVE_A, tg), 1, t, 0, steps[0]), rig(sample(CURVE_B, tg), -1, t, 2.3, steps[1]), k]);
+    }
 
     if (!still && prev !== tl) {
       for (const c of CLASHES) if (crossed(prev, tl, c)) {
@@ -396,7 +446,7 @@
     if (still || now - lastBg > 220 || Math.abs(dim - bgDim) > 0.03) { renderBackground(t, dim); lastBg = now; bgDim = dim; }
 
     // fighters: sample only the region around the duel
-    drawFighters(t, A, B, fade);
+    drawFighters(t, A, B, fade, ghosts);
     const c0 = clamp(Math.floor((CX - 2.2 * U) / CW), 0, cols), c1 = clamp(Math.ceil((CX + 2.2 * U) / CW), 0, cols);
     const r0 = clamp(Math.floor((GY - 1.7 * U) / CH), 0, rows), r1 = rows;
     grid.fill(" "); gcol.fill(0); galpha.fill(0); cut.fill(0);
@@ -416,34 +466,31 @@
         const i = r * cols + c;
         if (gmax > 0.3) {
           // line art: pick the glyph whose shape best matches the samples
-          let n = 0; for (let k = 0; k < N; k++) n += v[k] * v[k];
-          n = Math.sqrt(n);
-          const ink = gsum / N;
-          let best = 1, bs = -1e9;
-          for (let gI = 1; gI < atlas.length; gI++) {
-            const g = atlas[gI]; let d = 0;
-            for (let k = 0; k < N; k++) d += v[k] * g.v[k];
-            const sc2 = d / n - 0.35 * Math.abs(g.ink - ink * 1.6);
-            if (sc2 > bs) { bs = sc2; best = gI; }
+          // samples quantised to 2 bits each -> 30-bit key; patterns repeat a lot
+          let key = 0;
+          for (let k = 0; k < N; k++) { const q = Math.min(3, (v[k] * 4) | 0); v[k] = (q + 0.5) / 4; key = key * 4 + q; }
+          let best = memo.get(key);
+          if (best === undefined) {
+            let n = 0, gs = 0; for (let k = 0; k < N; k++) { n += v[k] * v[k]; gs += v[k]; }
+            n = Math.sqrt(n);
+            const ink = gs / N;
+            let bs = -1e9; best = 1;
+            for (let gI = 1; gI < atlas.length; gI++) {
+              const g = atlas[gI]; let d = 0;
+              for (let k = 0; k < N; k++) d += v[k] * g.v[k];
+              const sc2 = d / n - 0.35 * Math.abs(g.ink - ink * 1.6);
+              if (sc2 > bs) { bs = sc2; best = gI; }
+            }
+            memo.set(key, best);
           }
           const steel = rLine / Math.max(1, gsum * 255) > 0.5;
-          grid[i] = atlas[best].ch; gcol[i] = steel ? 5 : 0; galpha[i] = steel ? 1 : 0.7 + gmax * 0.3;
+          grid[i] = atlas[best].ch; gcol[i] = steel ? 5 : 0; galpha[i] = steel ? 0.25 + gmax * 0.75 : 0.7 + gmax * 0.3;
           cut[i] = 1;
         } else if (mask > N * 0.5) cut[i] = 1; // black cut-out over the backdrop
       }
     }
 
-    // overlays: swing trails, wind, petals, sparks, blood, iai streak
-    for (const [R, hist] of [[A, fx.trails[0]], [B, fx.trails[1]]]) {
-      if (!still) { hist.push([R.tip[0], R.tip[1], R.blen]); if (hist.length > 8) hist.shift(); }
-      for (let k = 1; k < hist.length; k++) {
-        const [x0, y0, b0] = hist[k - 1], [x1, y1] = hist[k];
-        const d = Math.hypot(x1 - x0, y1 - y0);
-        if (d < U * 0.05 || d > U * 1.2 || b0 < 0.5 || fade < 0.5) continue;
-        const ch = dirChar(Math.atan2(y1 - y0, x1 - x0));
-        for (let s2 = 0; s2 <= d; s2 += CW * 0.6) put(lerp(x0, x1, s2 / d), lerp(y0, y1, s2 / d), ch, 5, 0.15 + 0.45 * (k / hist.length));
-      }
-    }
+    // overlays: wind, petals, sparks, blood, iai streak
     for (const g of fx.gusts) {
       if (!still) { g.x -= g.v * dt * W * 0.9; if (g.x < -g.len * CW) { g.x = W + Math.random() * W * 0.3; g.y = Math.random() * H * 0.95; } }
       for (let k = 0; k < g.len; k++) put(g.x + k * CW, g.y, k === 0 ? "~" : "-", 2, 0.2);
