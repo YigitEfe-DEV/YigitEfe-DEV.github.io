@@ -1,0 +1,31 @@
+/* ASCII background layer + small fixes on top of the built stylesheet. */
+
+.ascii-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+body { background-color: #000; }
+#root { z-index: 1; }
+
+/* The section videos were replaced by the ASCII field; their fades would
+   now paint black bands over it, so drop them. */
+.media-fade { display: none; }
+
+/* Keep text readable over the field: soften the area right behind content. */
+.process__inner,
+.stats__inner,
+.section__inner { position: relative; }
+
+.hero__scrim { background: radial-gradient(60% 50%, #000000d9, #00000080 55%, #0000 85%); }
+.cta__scrim  { background: radial-gradient(55% 55%, #000000d9, #00000073 60%, #0000 85%); }
+
+.glass { background: #00000073; }
+
+/* Private repositories have no public URL: no arrow, no hover lift. */
+.repo--private { cursor: default; }
+.repo--private .repo__arrow { display: none; }
+.repo--private:hover { transform: none; }
