@@ -13,13 +13,14 @@ for (const node of document.querySelectorAll('[data-en]')) if (T(false, true)) n
 for (const node of document.querySelectorAll('[data-label-en]')) if (T(false, true)) node.setAttribute('aria-label', node.dataset.labelEn);
 
 const canvas = $('#view'), painter = new Painter(canvas.getContext('2d')), phone = $('#phone');
-let scale = 1, height = 800, round = null, last = 0, asleep = false, sinceStore = 0, sinceSecond = 1;
+let scale = 1, height = 800, fitted = 0, round = null, last = 0, asleep = false, sinceStore = 0, sinceSecond = 1;
 store.advance();
 const ui = new Ui(), home = new Home(ui);
 ui.home = home;
 
 function fit() {
   const width = innerWidth, high = innerHeight, framed = width > 520 || width > high;
+  fitted = width;
   phone.classList.toggle('framed', framed);
   height = framed ? 800 : Math.max(560, Math.round(390 * high / width));
   scale = framed ? Math.min(1.25, (high - 32) / (height + 28)) : width / 390;
@@ -30,7 +31,8 @@ function fit() {
   canvas.style.height = `${height}px`;
   home.H = height;
 }
-addEventListener('resize', () => { fit(); if (round) stopGame(); });
+// Phones resize the page when the address bar moves. A running game waits for its end.
+addEventListener('resize', () => { if (!round) fit(); else if (Math.abs(innerWidth - fitted) > 1) { stopGame(); fit(); } });
 fit();
 
 // Pointer
@@ -69,7 +71,7 @@ addEventListener('keydown', (event) => {
   if (event.target.closest?.('input, [role=tablist]')) return;
   const name = NAMES[event.code];
   if (!name || ui.open) return;
-  if (round) { event.preventDefault(); if (!keys[name] && name === 'jump') keys.pressed = true; keys[name] = true; } else if (!event.repeat && !asleep && !event.target.closest?.('button')) { if (name === 'left') home.go(-1); if (name === 'right') home.go(1); }
+  if (round) { event.preventDefault(); if (!keys[name] && name === 'jump') keys.pressed = true; keys[name] = true; } else if (!event.repeat && !asleep) { if (name === 'left') home.go(-1); if (name === 'right') home.go(1); }
 });
 addEventListener('keyup', (event) => { const name = NAMES[event.code]; if (name) { keys[name] = false; keys.released = true; } });
 
@@ -97,7 +99,7 @@ ui.onGame = (key) => {
   const preview = round; preview.idle = true;
   ui.intro(key, begin, leave);
 };
-function stopGame() { round = null; phone.classList.remove('playing'); hushMusic(false); for (const name in keys) keys[name] = false; if (ui.open) ui.close(true); ui.room(); }
+function stopGame() { round = null; phone.classList.remove('playing'); hushMusic(false); for (const name in keys) keys[name] = false; if (ui.open) ui.close(true); fit(); ui.room(); }
 $('#quit').onclick = () => { play('tap'); stopGame(); };
 
 const pending = [];
@@ -127,7 +129,7 @@ function frame(at) {
   const dt = Math.min(.05, (at - last) / 1000); last = at;
   if ((sinceSecond += dt) >= 1) {
     sinceSecond = 0; store.advance(); tellTime();
-    if (!round) { ui.hud(); if (!ui.open && pending.length) ui.levelUp(pending.shift()); }
+    if (!round) { ui.hud(); if (!ui.open && !home.queue.length && pending.length) ui.levelUp(pending.shift()); }
   }
   if ((sinceStore += dt) > 8) { sinceStore = 0; store.store(); }
   if (asleep) return;

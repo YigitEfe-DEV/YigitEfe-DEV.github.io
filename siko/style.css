@@ -49,7 +49,7 @@ button { border: 0; background: none; padding: 0; cursor: pointer; touch-action:
 #battery { width: 28px; height: 14px; border: 2px solid; border-radius: 5px; padding: 1.5px; position: relative; }
 #battery::before { content: ""; display: block; height: 100%; width: var(--charge); background: currentColor; border-radius: 1.5px; }
 #battery::after { content: ""; position: absolute; right: -5px; top: 3px; width: 2px; height: 4px; background: currentColor; }
-[data-room=lab] #status, [data-dark=yes] #status { color: #fff; }
+[data-light=yes] #status { color: #fff; }
 
 /* Gauges */
 #hud { position: absolute; top: var(--top); left: 12px; right: 12px; display: flex; align-items: center; justify-content: space-between; }

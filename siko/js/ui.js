@@ -43,6 +43,8 @@ const ICONS = {
   undo: '<path d="M8.500 4 4 8.500 8.500 13M4.500 8.500H14a5.800 5.800 0 0 1 0 11.500H8" fill="none"/>',
   share: '<circle cx="6" cy="12" r="3"/><circle cx="17.500" cy="5.500" r="3"/><circle cx="17.500" cy="18.500" r="3"/><path d="m8.700 10.500 6.200-3.500M8.700 13.500l6.200 3.500" fill="none"/>',
 };
+/** Top and bottom of the part that fills up, in percent of the icon. */
+const SPAN = { food: [10, 66], health: [14, 86], fun: [28, 80], energy: [8, 92] };
 const icon = (name) => { const node = el('span', { className: 'icon', 'aria-hidden': 'true' }); node.innerHTML = `<svg viewBox="0 0 24 24">${ICONS[name]}</svg>`; return node; };
 
 /** A small canvas. The drawing is centred and `scale` maps its units to CSS pixels. */
@@ -85,8 +87,8 @@ export class Ui {
     $('#coins b').textContent = s.coins.toLocaleString(language());
     $('#coins').setAttribute('aria-label', T(`${s.coins} jeton. Dükkânı aç`, `${s.coins} coins. Open the shop`));
     for (const key of store.NEEDS) {
-      const node = $(`#gauge-${key}`), value = s[key];
-      node.style.setProperty('--value', `${100 - (12 + value * .76)}%`);
+      const node = $(`#gauge-${key}`), value = s[key], [top, bottom] = SPAN[key];
+      node.style.setProperty('--value', `${bottom - (bottom - top) * value / 100}%`);
       node.dataset.low = value < 20 ? 'very' : value < 45 ? 'yes' : '';
       node.setAttribute('aria-label', `${node.title}: %${Math.round(value)}`);
     }
@@ -103,6 +105,8 @@ export class Ui {
     $('#previous').hidden = $('#next').hidden = Boolean(visit);
     document.documentElement.dataset.room = visit ? (visit.piko ? 'garden' : 'salon') : home.key;
     document.documentElement.dataset.dark = s.asleep && home.key === 'bedroom' ? 'yes' : '';
+    const hour = new Date().getHours(), garden = visit ? visit.piko : home.key === 'garden', wall = visit ? visit.wall : s.walls[home.key];
+    document.documentElement.dataset.light = home.key === 'lab' && !visit || (garden ? hour < 5 || hour >= 18 : wall === 'galaxy') || (s.asleep && home.key === 'bedroom') ? 'yes' : '';
     this.tray(); this.hud();
   }
 

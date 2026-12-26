@@ -67,7 +67,7 @@ export class Home {
 
   get key() { return ROOM_KEYS[this.room]; }
   get horizon() { return this.H - 364; }
-  get ground() { return this.H - 224; }
+  get ground() { return this.H - (this.visit ? 268 : 224); }
   get tray() { return this.H - 82; }
   get size() { return this.visit ? 1.22 : 1.5 + .42 * min(1, (s.level - 1) / (FULL_GROWN - 1)); }
   get here() { return !s.asleep || this.key === 'bedroom'; }
