@@ -172,7 +172,7 @@ export class Ui {
     $('#panel').hidden = false;
     this.closable = closable;
     for (const id of ['hud', 'rooms', 'tray']) $(`#${id}`).inert = true;
-    (sheet.querySelector('.close') || sheet.querySelector('button'))?.focus({ preventScroll: true });
+    (sheet.querySelector(className === 'small' ? '.main' : '.close') || sheet.querySelector('button'))?.focus({ preventScroll: true });
     return sheet;
   }
   get open() { return !$('#panel').hidden; }
