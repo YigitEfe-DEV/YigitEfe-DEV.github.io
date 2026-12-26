@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siko</title>
+<meta name="description" content="Siko, telefonunda yaşayan sevimli bir bok. Besle, yıka, uyut, giydir, onunla oyna.">
+<meta name="theme-color" content="#ffdf9e">
+<meta property="og:title" content="Siko">
+<meta property="og:description" content="Besle, yıka, uyut, giydir, onunla oyna.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://efeyigit.me/siko/">
+<meta property="og:image" content="https://efeyigit.me/siko/og.png">
+<link rel="canonical" href="https://efeyigit.me/siko/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/grandstander-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1 class="word" aria-label="Siko"><span aria-hidden="true">Si</span><span aria-hidden="true">ko</span></h1>
+<main id="phone">
+  <button type="button" id="volume" class="side" aria-label="Ses" data-label-en="Sound"></button>
+  <button type="button" id="power" class="side" aria-label="Ekranı kilitle" data-label-en="Lock the screen"></button>
+  <div id="screen">
+    <canvas id="view" role="img" aria-label="Siko ve odası" data-label-en="Siko in the room"></canvas>
+    <div id="status" aria-hidden="true"><span class="time"></span><i class="lens"></i><span id="battery"></span></div>
+    <header id="hud"></header>
+    <nav id="rooms"><button type="button" id="previous" aria-label="Önceki oda" data-label-en="Previous room">‹</button><span id="room" aria-live="polite"></span><button type="button" id="next" aria-label="Sonraki oda" data-label-en="Next room">›</button></nav>
+    <p id="bubble" hidden></p>
+    <div id="tray"></div>
+    <div id="game"><output id="score"></output><button type="button" id="quit" aria-label="Oyundan çık" data-label-en="Leave the game">×</button></div>
+    <div id="panel" hidden></div>
+    <p id="toast" role="status" hidden></p>
+    <div id="flash"></div>
+    <button type="button" id="lock" hidden><span class="time"></span><span id="date"></span><span id="news"></span><small data-en="Tap to unlock">Açmak için dokun</small></button>
+  </div>
+</main>
+<footer class="links"><a href="/">efeyigit.me</a><a href="https://github.com/YigitEfe-DEV/siko-desktop-companion" data-en="Siko for desktop">Masaüstü sürümü</a></footer>
+<noscript>Siko JavaScript olmadan yaşayamaz. / Siko cannot live without JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
