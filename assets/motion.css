@@ -24,3 +24,28 @@
   .projects__grid { animation: motion-fade .35s ease-out; }
   @keyframes motion-fade { from { opacity: .4; } to { opacity: 1; } }
 }
+
+/* Selected work: the projects pass one after another. Each card sticks below the nav and the next one
+   slides over it while the covered card eases back. Turned on by motion.js only where every card fits
+   on screen; elsewhere the cards stay in normal flow. */
+@media (prefers-reduced-motion: no-preference) {
+  #work.stack-on .feature {
+    position: sticky;
+    top: calc(6rem + var(--k, 0) * 14px);
+    margin-bottom: 3rem;
+    padding: clamp(1.75rem, 3vw, 2.75rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(180deg, #121212, #070707 70%);
+    box-shadow: 0 -24px 60px -30px #000, 0 1px 0 #ffffff14 inset;
+    transform-origin: 50% 0;
+    will-change: transform, filter;
+  }
+  #work.stack-on .feature:last-of-type { margin-bottom: 0; }
+  #work.stack-on .feature__media { background: #000; }
+  #work.stack-on .stack-count {
+    display: block; font-size: var(--fs-label); letter-spacing: .12em; color: #ffffff73;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-bottom: 1rem;
+  }
+}
+.stack-count { display: none; }
