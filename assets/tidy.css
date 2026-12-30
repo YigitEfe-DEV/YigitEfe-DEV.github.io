@@ -1,0 +1,39 @@
+/* Tidy-up layer on top of the original build. Keeps the design, evens out spacing and alignment. */
+
+/* Even, calmer section rhythm */
+:root { --section-pad: 5rem; --section-pad-lg: 6rem; }
+@media (width >= 1280px) { :root { --section-pad: 6rem; --section-pad-lg: 7rem; } }
+.process { min-height: 0; }
+.feature { padding-block: 2.5rem; }
+@media (width >= 1024px) { .feature { gap: 5rem; } }
+
+/* Headings and leads wrap evenly, no one-word last lines */
+.hero__title, .section__title, .feature__title, .cta__title { text-wrap: balance; }
+.hero__lead, .section__lead, .process__lead, .cta__lead, .feature__body, .repo__tagline, .about__copy p { text-wrap: pretty; }
+.section__lead, .process__lead { max-width: 40rem; }
+.feature__body { max-width: 34rem; }
+
+/* Hero: lead and buttons sit clear of the title while it animates in */
+.hero__lead { margin-top: 2rem; }
+
+/* Feature visuals: keep the drawing inside its frame */
+.feature__media { padding: var(--space-4); }
+.feature__media svg { overflow: visible; }
+
+/* Project cards: equal heights in each row, tidy footer */
+.projects__grid { align-items: stretch; }
+.projects__grid > li { display: flex; }
+.projects__grid .repo { width: 100%; min-height: 11.5rem; }
+.repo__tagline { color: #ffffffb3; }
+.repo--private { cursor: default; }
+.repo--private:hover { transform: none; }
+.repo--private .repo__arrow { display: none; }
+
+/* About panel: readable stack text */
+.panel__list { gap: 1rem; }
+.panel__item--stack > :nth-child(2) { color: #ffffffcc; font-size: var(--fs-small); }
+.panel__note { color: #ffffff8c; }
+.about__copy p { max-width: 38rem; }
+
+/* Focus stays visible on every link and button */
+a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 6px; }

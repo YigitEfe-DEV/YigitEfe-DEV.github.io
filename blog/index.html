@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Blog · efeyigit.me</title>
+<meta name="description" content="Daily tech news posts in English and Turkish. Günlük teknoloji haberleri, Türkçe ve İngilizce.">
+<link rel="canonical" href="https://efeyigit.me/blog/en/">
+<link rel="alternate" hreflang="en" href="https://efeyigit.me/blog/en/">
+<link rel="alternate" hreflang="tr" href="https://efeyigit.me/blog/tr/">
+<link rel="alternate" hreflang="x-default" href="https://efeyigit.me/blog/en/">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;500&display=swap">
+<link rel="stylesheet" href="/blog/blog.css">
+<script>
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem("blogLang"); } catch (e) {}
+  var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+  var lang = saved || (String(langs[0]).toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
+  location.replace("/blog/" + lang + "/");
+})();
+</script>
+</head>
+<body>
+<main class="wrap"><section class="intro">
+<h1>Blog</h1>
+<p class="lead"><a class="btn" href="/blog/en/" hreflang="en">English</a> &nbsp; <a class="btn" href="/blog/tr/" hreflang="tr" lang="tr">Türkçe</a></p>
+</section></main>
+</body>
+</html>
