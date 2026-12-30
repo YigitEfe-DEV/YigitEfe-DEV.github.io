@@ -3,7 +3,6 @@
 /* Even, calmer section rhythm */
 :root { --section-pad: 5rem; --section-pad-lg: 6rem; }
 @media (width >= 1280px) { :root { --section-pad: 6rem; --section-pad-lg: 7rem; } }
-.process { min-height: 0; }
 .feature { padding-block: 2.5rem; }
 @media (width >= 1024px) { .feature { gap: 5rem; } }
 

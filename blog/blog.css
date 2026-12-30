@@ -37,8 +37,8 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* Post list */
 .grid { list-style: none; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
-.card { display: flex; flex-direction: column; overflow: hidden; transition: transform .3s cubic-bezier(.16,1,.3,1); }
-.card:hover { transform: translateY(-3px); }
+.card { display: flex; flex-direction: column; overflow: hidden; }
+.card__cover { overflow: hidden; }
 .card__cover img { aspect-ratio: 1200 / 630; object-fit: cover; width: 100%; border-bottom: 1px solid var(--soft); }
 .card__body { padding: 1.25rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
 .card__title { font: italic 400 1.6rem/1.1 var(--serif); text-wrap: balance; }
@@ -87,4 +87,23 @@ img { max-width: 100%; height: auto; display: block; }
   .nav__links a:not([aria-current]) { display: none; }
   .intro { padding: 2.5rem 0 2rem; }
   .card__body { padding: 1rem 1.15rem 1.25rem; }
+}
+
+/* Motion: light and fast, off under prefers-reduced-motion */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+  @keyframes blog-rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+  .intro > *, .post header > *, .cover { animation: blog-rise .5s cubic-bezier(.16,1,.3,1) both; }
+  .intro > :nth-child(2), .post header > :nth-child(2) { animation-delay: .06s; }
+  .intro > :nth-child(3), .post header > :nth-child(3), .cover { animation-delay: .12s; }
+  .motion .card:not(.is-in) { opacity: 0; translate: 0 22px; }
+  .card { transition: opacity .5s ease, translate .5s cubic-bezier(.16,1,.3,1), border-color .3s ease, box-shadow .35s ease; transition-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0s, 0s; }
+  .card:hover { translate: 0 -4px; border-color: #ffffff59; box-shadow: 0 18px 40px -24px #fff3; }
+  .card { transform: none; }
+  .card__cover img { transition: scale .6s cubic-bezier(.16,1,.3,1); }
+  .card:hover .card__cover img { scale: 1.03; }
+  .nav__lang, .btn, .tag { transition: background-color .2s ease, color .2s ease, border-color .2s ease, translate .25s cubic-bezier(.16,1,.3,1); }
+  .nav__lang:hover, .btn:hover { translate: 0 -2px; }
+  .prose a, .sources a { transition: text-decoration-color .2s ease; }
 }

@@ -1,0 +1,26 @@
+/* Light motion on top of the original animations. Everything here is off under prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Sections and cards rise when they scroll into view, using the site's own rise animations. */
+  .motion .rise:not(.is-in), .motion .rise-still:not(.is-in) { animation-play-state: paused; }
+  .motion .projects__grid .repo { animation-delay: calc(var(--i, 0) * 70ms); }
+
+  /* The hero stays quick: title words, then lead and buttons right after. */
+  .hero__title-word { animation-duration: .55s; }
+  .hero .delay-800 { animation-delay: .25s; }
+  .hero .delay-1100 { animation-delay: .4s; }
+
+  /* Hover lifts. `translate` works alongside the transform the entrance animation holds. */
+  .repo, .feature__media, .benefit, .process__step, .panel {
+    transition: translate .35s var(--ease-out), border-color .3s ease, background-color .3s ease, box-shadow .35s ease;
+  }
+  .repo:not(.repo--private):hover, .repo:not(.repo--private):focus-visible { translate: 0 -4px; border-color: #ffffff59; box-shadow: 0 18px 40px -24px #fff3; }
+  .feature__media:hover { translate: 0 -4px; border-color: #ffffff4d; }
+  .benefit:hover, .process__step:hover { translate: 0 -3px; border-color: #ffffff4d; }
+  .btn { transition: translate .25s var(--ease-out), background-color .25s ease, border-color .25s ease; }
+  .btn:hover { translate: 0 -2px; }
+  .site-nav__link { transition: color .2s ease, opacity .2s ease; }
+
+  /* Filter chips: the list fades in again when the language filter changes. */
+  .projects__grid { animation: motion-fade .35s ease-out; }
+  @keyframes motion-fade { from { opacity: .4; } to { opacity: 1; } }
+}

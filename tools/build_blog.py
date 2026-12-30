@@ -351,6 +351,7 @@ def head(lang, title, desc, url, alt_urls, image, kind="website", extra=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap">
 <link rel="stylesheet" href="/blog/blog.css">
 {extra}
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("motion")</script>
 <script src="/blog/lang.js" defer></script>
 </head>
 <body data-lang="{lang}" data-alt="{esc(alt_urls.get(other, '/blog/' + other + '/'))}">
