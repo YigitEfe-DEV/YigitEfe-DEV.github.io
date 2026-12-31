@@ -15,6 +15,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from datetime import datetime, timezone
 
@@ -26,6 +27,12 @@ MEDIA = os.path.join(BLOG, "media")
 PER_PAGE = 12
 LANGS = ("en", "tr")
 AUTHOR = "Efe Yiğit Kaya"
+SAME_AS = ["https://github.com/YigitEfe-DEV", "https://www.linkedin.com/in/efe-yigit-kaya-250392271/"]
+PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": AUTHOR, "url": SITE + "/", "sameAs": SAME_AS}
+SUFFIX = " · efeyigit.me"
+TITLE_MAX = 60      # longer <title> text gets cut in search results
+DESC_RANGE = (70, 160)
+WARNINGS = []
 
 T = {
     "en": {
@@ -242,8 +249,24 @@ def load_posts():
                 name, _, url = src.partition("|")
                 if url.strip().startswith("http"):
                     sources.append((name.strip() or url.strip(), url.strip()))
+            desc = (meta.get("description") or "").strip()
+            where = "%s/%s.md" % (folder, lang)
+            seo_title = (meta.get("seo_title") or meta["title"]).strip()
+            if len(seo_title) > TITLE_MAX:
+                warn("%s: %s is %d characters; search results show about %d (add a shorter seo_title)"
+                     % (where, "seo_title" if meta.get("seo_title") else "title", len(seo_title), TITLE_MAX))
+            if not desc:
+                warn("%s: no description; the first 155 characters of the text are used" % where)
+            elif not DESC_RANGE[0] <= len(desc) <= DESC_RANGE[1]:
+                warn("%s: description is %d characters; aim for %d-%d" % (where, len(desc), *DESC_RANGE))
+            if not meta.get("cover_alt"):
+                warn("%s: no cover_alt; the title is used as the cover's alt text" % where)
+            if re.search(r"!\[\s*\]\(", body):
+                warn("%s: an image has empty alt text" % where)
+            if not (meta.get("tags") or []):
+                warn("%s: no tags" % where)
             langs[lang] = {
-                "lang": lang, "title": meta["title"], "body": markdown(body), "text": text,
+                "lang": lang, "title": meta["title"], "seo_title": seo_title, "body": markdown(body), "text": text,
                 "description": (meta.get("description") or text[:155]).strip(),
                 "date": date, "updated": parse_date(meta["updated"]) if meta.get("updated") else date,
                 "tags": [slugify(t) for t in tags if slugify(t)], "tag_names": tags,
@@ -303,6 +326,15 @@ def make_cover(post, title):
 
 # ---------- HTML ----------
 
+def page_title(title):
+    """Search result title: add the site name only when it still fits."""
+    return title + SUFFIX if len(title + SUFFIX) <= TITLE_MAX else title
+
+
+def warn(msg):
+    WARNINGS.append(msg)
+
+
 def fmt_date(d, lang):
     return "%d %s %d" % (d.day, T[lang]["months"][d.month - 1], d.year)
 
@@ -311,12 +343,15 @@ def iso(d):
     return d.isoformat()
 
 
-def head(lang, title, desc, url, alt_urls, image, kind="website", extra=""):
+def head(lang, title, desc, url, alt_urls, image, kind="website", extra="", og_title=None, image_alt=None):
     alts = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (l, esc(SITE + u)) for l, u in alt_urls.items())
     if "en" in alt_urls:
         alts += '<link rel="alternate" hreflang="x-default" href="%s">' % esc(SITE + alt_urls["en"])
     img = image if image.startswith("http") else SITE + image
     other = "tr" if lang == "en" else "en"
+    og_title = og_title or title
+    img_alt = ('\n<meta property="og:image:alt" content="%s">\n<meta name="twitter:image:alt" content="%s">' % (esc(image_alt), esc(image_alt))) if image_alt else ""
+    alt_locale = ('\n<meta property="og:locale:alternate" content="%s">' % T[other]["locale"]) if other in alt_urls else ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -331,16 +366,15 @@ def head(lang, title, desc, url, alt_urls, image, kind="website", extra=""):
 {alts}
 <meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="efeyigit.me">
-<meta property="og:title" content="{esc(title)}">
+<meta property="og:title" content="{esc(og_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(SITE + url)}">
 <meta property="og:image" content="{esc(img)}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="{T[lang]['locale']}">
-<meta property="og:locale:alternate" content="{T[other]['locale']}">
+<meta property="og:image:height" content="630">{img_alt}
+<meta property="og:locale" content="{T[lang]['locale']}">{alt_locale}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:title" content="{esc(og_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{esc(img)}">
 <link rel="alternate" type="application/rss+xml" title="efeyigit.me blog ({lang})" href="{SITE}/blog/{lang}/feed.xml">
@@ -394,7 +428,7 @@ def card(p, lang):
 </div></li>"""
 
 
-def list_page(lang, posts, page, pages, base, heading, lead, alt_base):
+def list_page(lang, posts, page, pages, base, heading, lead, alt_base, alternates=True):
     t = T[lang]
     url = base if page == 1 else "%spage/%d/" % (base, page)
     alt = alt_base if page == 1 else "%spage/%d/" % (alt_base, page)
@@ -404,10 +438,16 @@ def list_page(lang, posts, page, pages, base, heading, lead, alt_base):
         extra += '<link rel="prev" href="%s">' % esc(SITE + (base if page == 2 else "%spage/%d/" % (base, page - 1)))
     if page < pages:
         extra += '<link rel="next" href="%s">' % esc(SITE + "%spage/%d/" % (base, page + 1))
-    ld = {"@context": "https://schema.org", "@type": "Blog", "name": heading, "url": SITE + url, "inLanguage": lang,
-          "author": {"@type": "Person", "name": AUTHOR, "url": SITE + "/"}}
+    ld = {"@context": "https://schema.org", "@type": "Blog", "@id": SITE + "/blog/%s/#blog" % lang, "name": heading,
+          "description": t["desc"], "url": SITE + url, "inLanguage": lang, "author": PERSON, "publisher": PERSON,
+          "blogPost": [{"@type": "BlogPosting", "headline": p["langs"][lang]["title"][:110],
+                        "url": SITE + "/blog/%s/%s/" % (lang, p["slug"]),
+                        "datePublished": iso(p["langs"][lang]["date"]),
+                        "dateModified": iso(p["langs"][lang]["updated"])} for p in posts]}
     extra += '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
-    out = head(lang, title + " · efeyigit.me", t["desc"], url, {lang: url, ("tr" if lang == "en" else "en"): alt}, "/og.png", extra=extra)
+    # Tag pages are noindex and have no matching page in the other language, so they get no hreflang.
+    alts = {lang: url, ("tr" if lang == "en" else "en"): alt} if alternates else {}
+    out = head(lang, page_title(title), t["desc"], url, alts, "/og.png", extra=extra, og_title=title)
     out += nav(lang, alt)
     out += f"""<main id="main" class="wrap">
 <section class="intro"><p class="eyebrow">{t['eyebrow']}</p><h1>{esc(heading)}</h1><p class="lead">{esc(lead)}</p></section>
@@ -439,10 +479,15 @@ def post_page(p, lang):
         "@context": "https://schema.org", "@type": "BlogPosting", "headline": v["title"][:110],
         "description": v["description"], "image": [SITE + p["cover_url"] if p["cover_url"].startswith("/") else p["cover_url"]],
         "datePublished": iso(v["date"]), "dateModified": iso(v["updated"]), "inLanguage": lang,
-        "author": {"@type": "Person", "name": AUTHOR, "url": SITE + "/"},
-        "publisher": {"@type": "Person", "name": AUTHOR, "url": SITE + "/"},
-        "mainEntityOfPage": SITE + url, "keywords": ", ".join(v["tag_names"]),
+        "author": PERSON, "publisher": PERSON, "url": SITE + url,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": SITE + url},
+        "isPartOf": {"@type": "Blog", "@id": SITE + "/blog/%s/#blog" % lang, "name": t["title"], "url": SITE + "/blog/%s/" % lang},
+        "keywords": ", ".join(v["tag_names"]), "wordCount": len(v["text"].split()),
     }
+    if lang != "en" and "en" in alts:
+        ld["translationOfWork"] = {"@type": "BlogPosting", "url": SITE + alts["en"], "inLanguage": "en"}
+    elif lang == "en" and other in alts:
+        ld["workTranslation"] = {"@type": "BlogPosting", "url": SITE + alts[other], "inLanguage": other}
     if v["sources"]:
         ld["citation"] = [u for _, u in v["sources"]]
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -454,7 +499,8 @@ def post_page(p, lang):
              + "".join('<meta property="article:tag" content="%s">' % esc(n) for n in v["tag_names"])
              + '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
              + '<script type="application/ld+json">%s</script>' % json.dumps(crumbs, ensure_ascii=False))
-    out = head(lang, v["title"] + " · efeyigit.me", v["description"], url, alts, p["cover_url"], "article", extra)
+    out = head(lang, page_title(v["seo_title"]), v["description"], url, alts, p["cover_url"], "article", extra,
+               og_title=v["title"], image_alt=v["cover_alt"])
     out += nav(lang, alt_url)
     tags = "".join('<a class="tag" href="/blog/%s/tag/%s/">%s</a>' % (lang, esc(s), esc(n)) for s, n in zip(v["tags"], v["tag_names"]))
     sources = ""
@@ -491,10 +537,28 @@ def rss(lang, posts):
     for p in posts[:30]:
         v = p["langs"][lang]
         link = "%s/blog/%s/%s/" % (SITE, lang, p["slug"])
-        items += ("<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description></item>"
-                  % (esc(v["title"]), link, link, v["date"].strftime("%a, %d %b %Y %H:%M:%S %z"), esc(v["description"])))
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>efeyigit.me · %s</title><link>%s/blog/%s/</link>'
-            '<description>%s</description><language>%s</language>%s</channel></rss>\n' % (t["blog"], SITE, lang, esc(t["desc"]), lang, items))
+        cats = "".join("<category>%s</category>" % esc(n) for n in v["tag_names"])
+        items += ("<item><title>%s</title><link>%s</link><guid isPermaLink=\"true\">%s</guid><pubDate>%s</pubDate><description>%s</description>%s</item>"
+                  % (esc(v["title"]), link, link, rfc822(v["date"]), esc(v["description"]), cats))
+    built = rfc822(max((p["langs"][lang]["updated"] for p in posts), default=datetime.now(timezone.utc)))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>efeyigit.me · %s</title><link>%s/blog/%s/</link>'
+            '<atom:link href="%s/blog/%s/feed.xml" rel="self" type="application/rss+xml"/>'
+            '<description>%s</description><language>%s</language><lastBuildDate>%s</lastBuildDate>%s</channel></rss>\n'
+            % (t["blog"], SITE, lang, SITE, lang, esc(t["desc"]), lang, built, items))
+
+
+def rfc822(d):
+    return d.strftime("%a, %d %b %Y %H:%M:%S %z")
+
+
+def git_date(*paths):
+    """Date of the last commit that touched any of these paths (YYYY-MM-DD), or None."""
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%cs", "--"] + list(paths),
+                             capture_output=True, text=True, timeout=20).stdout.strip()
+        return out or None
+    except (OSError, subprocess.SubprocessError):
+        return None
 
 
 def write(path, text):
@@ -527,7 +591,7 @@ def main():
             u, text = list_page(lang, mine[(n - 1) * PER_PAGE:n * PER_PAGE], n, pages, "/blog/%s/" % lang, t["title"], t["lead"], "/blog/%s/" % other)
             write(u, text)
             if n == 1:
-                urls.append((u, mine[0]["langs"][lang]["updated"] if mine else None, {"en": "/blog/en/", "tr": "/blog/tr/"}))
+                urls.append((u, max(p["langs"][lang]["updated"] for p in mine) if mine else None, {"en": "/blog/en/", "tr": "/blog/tr/"}, None))
         tags = {}
         for p in mine:
             v = p["langs"][lang]
@@ -537,31 +601,37 @@ def main():
             tp = max(1, -(-len(tagged) // PER_PAGE))
             for n in range(1, tp + 1):
                 base = "/blog/%s/tag/%s/" % (lang, s)
-                u, text = list_page(lang, tagged[(n - 1) * PER_PAGE:n * PER_PAGE], n, tp, base, "%s: %s" % (t["tag"], name), t["lead"], "/blog/%s/" % other)
+                u, text = list_page(lang, tagged[(n - 1) * PER_PAGE:n * PER_PAGE], n, tp, base, "%s: %s" % (t["tag"], name), t["lead"], "/blog/%s/" % other, alternates=False)
                 write(u, text.replace('<meta name="author"', '<meta name="robots" content="noindex, follow">\n<meta name="author"', 1))
         for p in mine:
             u, text = post_page(p, lang)
             write(u, text)
-            urls.append((u, p["langs"][lang]["updated"], {l: "/blog/%s/%s/" % (l, p["slug"]) for l in p["langs"]}))
+            urls.append((u, p["langs"][lang]["updated"], {l: "/blog/%s/%s/" % (l, p["slug"]) for l in p["langs"]}, p["cover_url"]))
         write("/blog/%s/feed.xml" % lang, rss(lang, mine))
 
     write("/blog/posts.json", json.dumps([{"slug": p["slug"], "date": iso(p["date"]), "langs": sorted(p["langs"]),
                                              "title": {l: v["title"] for l, v in p["langs"].items()}} for p in posts], ensure_ascii=False, indent=1) + "\n")
 
-    today = datetime.now(timezone.utc).date().isoformat()
+    # lastmod is when the page last changed, not the day of the build.
+    home = git_date("index.html", "assets", "media") or datetime.now(timezone.utc).date().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-          "<url><loc>%s/</loc><lastmod>%s</lastmod></url>" % (SITE, today)]
-    for demo in ("deadzones", "connectworld", "guesstheprice", "siko"):
-        sm.append("<url><loc>%s/%s/</loc></url>" % (SITE, demo))
-    for u, lastmod, alts in urls:
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+          "<url><loc>%s/</loc><lastmod>%s</lastmod><image:image><image:loc>%s/og.png</image:loc></image:image></url>" % (SITE, home, SITE)]
+    for demo in ("connectworld", "guesstheprice", "siko"):
+        lm = git_date(demo)
+        sm.append("<url><loc>%s/%s/</loc>%s</url>" % (SITE, demo, "<lastmod>%s</lastmod>" % lm if lm else ""))
+    sm.append("<url><loc>%s/deadzones/</loc></url>" % SITE)  # served from the deadzones repository
+    for u, lastmod, alts, image in urls:
         links = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, SITE, a) for l, a in sorted(alts.items()))
         if "en" in alts:
             links += '<xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (SITE, alts["en"])
         lm = "<lastmod>%s</lastmod>" % lastmod.date().isoformat() if lastmod else ""
-        sm.append("<url><loc>%s%s</loc>%s%s</url>" % (SITE, u, lm, links))
+        img = "<image:image><image:loc>%s</image:loc></image:image>" % esc(SITE + image if image.startswith("/") else image) if image else ""
+        sm.append("<url><loc>%s%s</loc>%s%s%s</url>" % (SITE, u, lm, links, img))
     sm.append("</urlset>")
     write("/sitemap.xml", "\n".join(sm) + "\n")
+    for w in WARNINGS:
+        print("SEO warning:", w, file=sys.stderr)
     print("built %d posts (%s)" % (len(posts), ", ".join("%s: %d" % (l, sum(1 for p in posts if l in p["langs"])) for l in LANGS)))
 
 

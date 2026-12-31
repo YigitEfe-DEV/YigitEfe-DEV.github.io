@@ -1,5 +1,6 @@
 ---
 title: Oracle, OpenAI’ın Jalapeño çipleri için Broadcom’dan 16 milyar dolar borç alıyor: AI altyapısında yeni dönem
+seo_title: Oracle’dan OpenAI’ın Jalapeño çipleri için 16 milyar $ borç
 description: Oracle, OpenAI’ın özel AI çipi Jalapeño’yu almak için Broadcom’dan yaklaşık 16 milyar dolar borç alıyor. Anlaşma ne anlama geliyor?
 date: 2026-12-30T21:42:00+03:00
 updated: 2026-12-31T16:00:00+03:00

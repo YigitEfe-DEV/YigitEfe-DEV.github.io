@@ -1,5 +1,6 @@
 ---
 title: Oracle Borrows $16B From Broadcom for OpenAI’s Jalapeño Chips: What It Means for AI Infrastructure
+seo_title: Oracle’s $16B Broadcom Loan for OpenAI’s Jalapeño Chips
 description: Oracle is borrowing nearly $16 billion from Broadcom to buy OpenAI’s custom Jalapeño AI chips. Here’s what the deal means and why it matters.
 date: 2026-12-30T21:42:00+03:00
 updated: 2026-12-31T16:00:00+03:00

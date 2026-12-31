@@ -1,5 +1,6 @@
 ---
 title: SpaceX Grok’u Claude ile mi eğitti? Yapay zekada model damıtma tartışması
+seo_title: SpaceX Grok’u Claude ile mi eğitti? Model damıtma tartışması
 description: NYT’ye göre SpaceX mühendisleri Grok’u Claude çıktılarıyla eğitti. Model damıtma nedir, Musk ne dedi, geliştiriciler için ne anlama geliyor?
 date: 2026-12-31T09:42:00+03:00
 updated: 2026-12-31T16:00:00+03:00

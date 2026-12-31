@@ -1,5 +1,6 @@
 ---
 title: AI Just Put P-256 and Ed25519 on Notice: What US Agencies Want You to Replace Now
+seo_title: AI Puts P-256 and Ed25519 on the Risk List: What to Replace
 description: After AI lab discoveries, US agencies named DSA, old Diffie-Hellman, pairing crypto, P-256 and Ed25519 as at risk. Here’s what developers should do.
 date: 2026-12-31T03:42:00+03:00
 updated: 2026-12-31T16:00:00+03:00

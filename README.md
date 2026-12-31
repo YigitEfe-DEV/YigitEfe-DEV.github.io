@@ -30,3 +30,15 @@ source before the next `pnpm build`, or the build will undo them:
 
 See `blog/README.md`. Add a post folder under `blog/content/`, run
 `python3 tools/build_blog.py`, commit and push.
+
+## Search (SEO) notes (2026-12-31)
+
+- The page is rendered by React, so `index.html` also carries a static copy of the rendered
+  page between `<!--prerender:start-->` and `<!--prerender:end-->`. Crawlers and link previews
+  that don't run JavaScript read it; visitors never see it (React replaces it on load). After any
+  change to the bundle or `index.html`, refresh it:
+  `npm install --no-save jsdom && node tools/prerender_home.mjs`.
+- `assets/index-2026-12-31.js` adds two edits to the bundle: real spaces between the words of the
+  hero headline (Google read it as one long word), and the three lower background videos load
+  only when they come near the screen (`assets/lazy-video.js`); the hero video still autoplays.
+- JSON-LD in `index.html`: WebSite, ProfilePage and Person.

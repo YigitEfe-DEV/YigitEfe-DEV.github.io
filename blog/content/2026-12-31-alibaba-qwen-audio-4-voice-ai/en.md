@@ -1,5 +1,6 @@
 ---
 title: Alibaba’s Qwen-Audio-4 Is Here: Voice AI That Listens While It Talks
+seo_title: Alibaba Qwen-Audio-4: Voice AI That Listens While It Talks
 description: Alibaba launched Qwen-Audio-4: full-duplex Live, ASR in 153 languages and TTS in 138. Pricing, limits and what it means for developers.
 date: 2026-12-31T15:42:00+03:00
 tags: [AI, Qwen-Audio-4, voice AI, speech recognition, text to speech]

@@ -1,5 +1,6 @@
 ---
 title: Did SpaceX Train Grok on Claude? The AI Model Distillation Fight Explained
+seo_title: Did SpaceX Train Grok on Claude? AI Distillation Explained
 description: The NYT says SpaceX engineers trained Grok on Claude outputs. What model distillation is, what Musk said, and what it means for developers.
 date: 2026-12-31T09:42:00+03:00
 updated: 2026-12-31T16:00:00+03:00

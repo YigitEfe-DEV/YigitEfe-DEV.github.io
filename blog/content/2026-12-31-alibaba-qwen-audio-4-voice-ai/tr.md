@@ -1,5 +1,6 @@
 ---
 title: Alibaba Qwen-Audio-4 çıktı: Aynı anda dinleyip konuşan sesli yapay zeka
+seo_title: Qwen-Audio-4: Aynı anda dinleyip konuşan sesli yapay zeka
 description: Alibaba Qwen-Audio-4’ü duyurdu: full-duplex Live, 153 dilli ASR ve 138 dilli TTS. Fiyatlar, sınırlar ve geliştiriciler için anlamı.
 date: 2026-12-31T15:42:00+03:00
 tags: [yapay zeka, Qwen-Audio-4, sesli asistan, konuşma tanıma, metinden sese]

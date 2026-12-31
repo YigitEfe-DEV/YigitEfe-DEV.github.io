@@ -1,5 +1,6 @@
 ---
 title: Yapay zeka şifrelemeyi sarstı: ABD, P-256 ve Ed25519’dan hızla çıkılmasını istiyor
+seo_title: Yapay zeka sonrası P-256 ve Ed25519 risk listesinde
 description: Yapay zeka laboratuvarlarının bulgularından sonra ABD ajansları DSA, eski Diffie-Hellman ve P-256/Ed25519 için uyarı verdi. Geliştiriciler ne yapmalı?
 date: 2026-12-31T03:42:00+03:00
 updated: 2026-12-31T16:00:00+03:00
