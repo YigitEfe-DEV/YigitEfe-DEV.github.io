@@ -36,7 +36,7 @@ T = {
         "sources": "Sources", "tag": "Tag", "all": "All posts", "other": "Türkçe",
         "back": "Back to the blog", "published": "Published", "updated": "Updated",
         "minutes": "min read", "eyebrow": "Daily notes", "rss": "RSS",
-        "lead": "Three short posts a day on what is happening in developer tools, AI and open source, with links to the sources.",
+        "lead": "Four short posts a day on what is happening in developer tools, AI and open source, with links to the sources.",
         "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     },
     "tr": {
@@ -47,7 +47,7 @@ T = {
         "sources": "Kaynaklar", "tag": "Etiket", "all": "Tüm yazılar", "other": "English",
         "back": "Bloga dön", "published": "Yayın", "updated": "Güncelleme",
         "minutes": "dk okuma", "eyebrow": "Günlük notlar", "rss": "RSS",
-        "lead": "Geliştirici araçları, yapay zekâ ve açık kaynak dünyasında olanlar üzerine günde üç kısa yazı, kaynak linkleriyle.",
+        "lead": "Geliştirici araçları, yapay zekâ ve açık kaynak dünyasında olanlar üzerine günde dört kısa yazı, kaynak linkleriyle.",
         "months": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
     },
 }
