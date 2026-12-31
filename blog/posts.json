@@ -1,5 +1,17 @@
 [
  {
+  "slug": "alibaba-qwen-audio-4-voice-ai",
+  "date": "2026-12-31T15:42:00+03:00",
+  "langs": [
+   "en",
+   "tr"
+  ],
+  "title": {
+   "en": "Alibaba’s Qwen-Audio-4 Is Here: Voice AI That Listens While It Talks",
+   "tr": "Alibaba Qwen-Audio-4 çıktı: Aynı anda dinleyip konuşan sesli yapay zeka"
+  }
+ },
+ {
   "slug": "spacex-grok-claude-model-distillation",
   "date": "2026-12-31T09:42:00+03:00",
   "langs": [
