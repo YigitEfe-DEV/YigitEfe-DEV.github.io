@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "slug": "spacex-grok-claude-model-distillation",
+  "date": "2026-12-31T09:42:00+03:00",
+  "langs": [
+   "en",
+   "tr"
+  ],
+  "title": {
+   "en": "Did SpaceX Train Grok on Claude? The AI Model Distillation Fight Explained",
+   "tr": "SpaceX Grok’u Claude ile mi eğitti? Yapay zekada model damıtma tartışması"
+  }
+ },
+ {
+  "slug": "ai-cryptography-risk-p256-ed25519",
+  "date": "2026-12-31T03:42:00+03:00",
+  "langs": [
+   "en",
+   "tr"
+  ],
+  "title": {
+   "en": "AI Just Put P-256 and Ed25519 on Notice: What US Agencies Want You to Replace Now",
+   "tr": "Yapay zeka şifrelemeyi sarstı: ABD, P-256 ve Ed25519’dan hızla çıkılmasını istiyor"
+  }
+ },
+ {
+  "slug": "oracle-broadcom-16-billion-openai-jalapeno-chips",
+  "date": "2026-12-30T21:42:00+03:00",
+  "langs": [
+   "en",
+   "tr"
+  ],
+  "title": {
+   "en": "Oracle Borrows $16B From Broadcom for OpenAI’s Jalapeño Chips: What It Means for AI Infrastructure",
+   "tr": "Oracle, OpenAI’ın Jalapeño çipleri için Broadcom’dan 16 milyar dolar borç alıyor: AI altyapısında yeni dönem"
+  }
+ }
+]

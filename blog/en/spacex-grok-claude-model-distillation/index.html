@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Did SpaceX Train Grok on Claude? The AI Model Distillation Fight Explained · efeyigit.me</title>
+<meta name="description" content="The NYT says SpaceX engineers trained Grok on Claude outputs. What model distillation is, what Musk said, and what it means for developers.">
+<meta name="author" content="Efe Yiğit Kaya">
+<link rel="canonical" href="https://efeyigit.me/blog/en/spacex-grok-claude-model-distillation/">
+<link rel="alternate" hreflang="en" href="https://efeyigit.me/blog/en/spacex-grok-claude-model-distillation/"><link rel="alternate" hreflang="tr" href="https://efeyigit.me/blog/tr/spacex-grok-claude-model-distillation/"><link rel="alternate" hreflang="x-default" href="https://efeyigit.me/blog/en/spacex-grok-claude-model-distillation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="efeyigit.me">
+<meta property="og:title" content="Did SpaceX Train Grok on Claude? The AI Model Distillation Fight Explained · efeyigit.me">
+<meta property="og:description" content="The NYT says SpaceX engineers trained Grok on Claude outputs. What model distillation is, what Musk said, and what it means for developers.">
+<meta property="og:url" content="https://efeyigit.me/blog/en/spacex-grok-claude-model-distillation/">
+<meta property="og:image" content="https://efeyigit.me/blog/media/spacex-grok-claude-model-distillation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Did SpaceX Train Grok on Claude? The AI Model Distillation Fight Explained · efeyigit.me">
+<meta name="twitter:description" content="The NYT says SpaceX engineers trained Grok on Claude outputs. What model distillation is, what Musk said, and what it means for developers.">
+<meta name="twitter:image" content="https://efeyigit.me/blog/media/spacex-grok-claude-model-distillation.png">
+<link rel="alternate" type="application/rss+xml" title="efeyigit.me blog (en)" href="https://efeyigit.me/blog/en/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap">
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="article:published_time" content="2026-12-31T09:42:00+03:00"><meta property="article:modified_time" content="2026-12-31T09:42:00+03:00"><meta property="article:tag" content="AI"><meta property="article:tag" content="model distillation"><meta property="article:tag" content="Grok"><meta property="article:tag" content="Claude"><meta property="article:tag" content="API terms of service"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Did SpaceX Train Grok on Claude? The AI Model Distillation Fight Explained", "description": "The NYT says SpaceX engineers trained Grok on Claude outputs. What model distillation is, what Musk said, and what it means for developers.", "image": ["https://efeyigit.me/blog/media/spacex-grok-claude-model-distillation.png"], "datePublished": "2026-12-31T09:42:00+03:00", "dateModified": "2026-12-31T09:42:00+03:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Efe Yiğit Kaya", "url": "https://efeyigit.me/"}, "publisher": {"@type": "Person", "name": "Efe Yiğit Kaya", "url": "https://efeyigit.me/"}, "mainEntityOfPage": "https://efeyigit.me/blog/en/spacex-grok-claude-model-distillation/", "keywords": "AI, model distillation, Grok, Claude, API terms of service", "citation": ["https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation", "https://gizmodo.com/elon-musks-spacex-secretly-used-claude-to-train-grok-report-2000859014"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "efeyigit.me", "item": "https://efeyigit.me/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://efeyigit.me/blog/en/"}, {"@type": "ListItem", "position": 3, "name": "Did SpaceX Train Grok on Claude? The AI Model Distillation Fight Explained", "item": "https://efeyigit.me/blog/en/spacex-grok-claude-model-distillation/"}]}</script>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("motion")</script>
+<script src="/blog/lang.js" defer></script>
+</head>
+<body data-lang="en" data-alt="/blog/tr/spacex-grok-claude-model-distillation/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav__capsule">
+<a class="nav__brand" href="/" aria-label="Efe Yiğit Kaya">Efe</a>
+<nav class="nav__links" aria-label="Blog">
+<a href="/">Home</a><a href="/#projects">Projects</a><a href="/blog/en/" aria-current="page">Blog</a>
+</nav>
+<a class="nav__lang" href="/blog/tr/spacex-grok-claude-model-distillation/" hreflang="tr" lang="tr" data-set-lang="tr">Türkçe</a>
+</div></header>
+<main id="main" class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/en/">← Back to the blog</a></nav>
+<article class="post">
+<header>
+<p class="meta"><time datetime="2026-12-31T09:42:00+03:00">31 December 2026</time> · 2 min read</p>
+<h1>Did SpaceX Train Grok on Claude? The AI Model Distillation Fight Explained</h1>
+<p class="lead">The NYT says SpaceX engineers trained Grok on Claude outputs. What model distillation is, what Musk said, and what it means for developers.</p>
+<div class="tags"><a class="tag" href="/blog/en/tag/ai/">AI</a><a class="tag" href="/blog/en/tag/model-distillation/">model distillation</a><a class="tag" href="/blog/en/tag/grok/">Grok</a><a class="tag" href="/blog/en/tag/claude/">Claude</a><a class="tag" href="/blog/en/tag/api-terms-of-service/">API terms of service</a></div>
+</header>
+<figure class="cover glass"><img src="/blog/media/spacex-grok-claude-model-distillation.png" alt="Two model boxes linked by an arrow labeled distillation, next to a Terms of Service warning sign; title: AI Distillation." width="1200" height="630" fetchpriority="high" decoding="async"></figure>
+<div class="prose">
+<p>Did SpaceX train Grok on Claude? According to a New York Times report published on December 30, SpaceX engineers used outputs from Anthropic’s Claude models to improve Grok for more than a year. The technique is called <strong>model distillation</strong>: you collect a strong model’s answers and train another model on them.</p>
+<h2 id="what-the-report-says">What the report says</h2>
+<p>The Times says it spoke with more than a dozen current and former SpaceX employees. According to the report:</p>
+<ul><li>One project aimed to collect a million examples of Claude solving coding tasks step by step. It stopped at about 100,000.</li><li>When company access was cut, some engineers switched to personal accounts, then to third-party services that resell other companies’ models.</li><li>Anthropic complained last month, and SpaceX shut those projects down.</li></ul>
+<p>Anthropic’s terms forbid using its services to train competing models without written permission. Neither Anthropic nor SpaceX has issued an official statement on the report.</p>
+<h2 id="musk-s-response">Musk’s response</h2>
+<p>On X, Musk wrote: “To be clear, they did not cut us off, I cut them off.” He did not deny that Claude outputs were used, but called the amount “microscopic” and said Grok trains on roughly 130 trillion tokens. He framed the dispute as one about data ownership, and added that Tesla signed a long-term agreement with Anthropic last week. No details of that deal have been published.</p>
+<h2 id="my-take-as-a-developer">My take as a developer</h2>
+<p>I build open-source tools in TypeScript and Rust, and LLM APIs are part of my daily workflow. This story is a useful reminder:</p>
+<ol><li><strong>You may own the outputs, but not every use of them.</strong> Many providers give you ownership of outputs while banning training of competing models. Read the terms before you build a dataset.</li><li><strong>Providers watch for distillation.</strong> They run classifiers on API traffic to flag covert distillation, so large automated scraping can get an account shut down.</li><li><strong>Open-weight models are the cleaner path.</strong> If you want to train a small model of your own, generating data from permissively licensed open-weight models (for example Apache-2.0) keeps you on safer legal ground.</li></ol>
+<p>Distillation is a powerful technique. Whose model you learn from is now a legal question, not just a technical one.</p>
+</div>
+<section class="sources glass"><h2>Sources</h2><ul><li><a href="https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation" rel="noopener" target="_blank">The Next Web, Musk disputes report on SpaceX’s use of Claude to train Grok</a></li><li><a href="https://gizmodo.com/elon-musks-spacex-secretly-used-claude-to-train-grok-report-2000859014" rel="noopener" target="_blank">Gizmodo, Elon Musk’s SpaceX Secretly Used Claude to Train Grok: Report</a></li></ul></section>
+</article>
+</main>
+<footer class="foot"><p>© 2026 Efe Yiğit Kaya. Built and shipped from Eskişehir.</p>
+<nav aria-label="Footer"><a href="https://github.com/YigitEfe-DEV">GitHub</a><a href="/blog/en/feed.xml">RSS</a><a href="/">efeyigit.me</a></nav></footer>
+</body>
+</html>
