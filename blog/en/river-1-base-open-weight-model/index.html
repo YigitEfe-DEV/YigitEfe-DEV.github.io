@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>River-1-Base: 4 People, 60 Days, a 2.66T Open-Weight Model</title>
+<meta name="description" content="River-1-Base open-weight model: 2.66T parameters, 1M-token context, ~$7.5M to train. Benchmarks, license and hardware needs.">
+<meta name="author" content="Efe Yiğit Kaya">
+<link rel="canonical" href="https://efeyigit.me/blog/en/river-1-base-open-weight-model/">
+<link rel="alternate" hreflang="en" href="https://efeyigit.me/blog/en/river-1-base-open-weight-model/"><link rel="alternate" hreflang="tr" href="https://efeyigit.me/blog/tr/river-1-base-open-weight-model/"><link rel="alternate" hreflang="x-default" href="https://efeyigit.me/blog/en/river-1-base-open-weight-model/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="efeyigit.me">
+<meta property="og:title" content="River-1-Base: How a four-person team trained a 2.66T open-weight model in 60 days">
+<meta property="og:description" content="River-1-Base open-weight model: 2.66T parameters, 1M-token context, ~$7.5M to train. Benchmarks, license and hardware needs.">
+<meta property="og:url" content="https://efeyigit.me/blog/en/river-1-base-open-weight-model/">
+<meta property="og:image" content="https://efeyigit.me/blog/media/river-1-base-open-weight-model.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dark navy cover titled “River-1-Base: 4 kişi, 60 gün, 2,66T parametre” (River-1-Base: 4 people, 60 days, 2.66T parameters) with the model’s key specs; on the right, a mixture-of-experts diagram where a token is routed to a few highlighted teal squares out of a large grid of experts.">
+<meta name="twitter:image:alt" content="Dark navy cover titled “River-1-Base: 4 kişi, 60 gün, 2,66T parametre” (River-1-Base: 4 people, 60 days, 2.66T parameters) with the model’s key specs; on the right, a mixture-of-experts diagram where a token is routed to a few highlighted teal squares out of a large grid of experts.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="River-1-Base: How a four-person team trained a 2.66T open-weight model in 60 days">
+<meta name="twitter:description" content="River-1-Base open-weight model: 2.66T parameters, 1M-token context, ~$7.5M to train. Benchmarks, license and hardware needs.">
+<meta name="twitter:image" content="https://efeyigit.me/blog/media/river-1-base-open-weight-model.png">
+<link rel="alternate" type="application/rss+xml" title="efeyigit.me blog (en)" href="https://efeyigit.me/blog/en/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap">
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="article:published_time" content="2027-01-01T15:42:00+03:00"><meta property="article:modified_time" content="2027-01-01T15:42:00+03:00"><meta property="article:tag" content="River-1-Base"><meta property="article:tag" content="open-weight model"><meta property="article:tag" content="River AI"><meta property="article:tag" content="mixture of experts"><meta property="article:tag" content="AI"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "River-1-Base: How a four-person team trained a 2.66T open-weight model in 60 days", "description": "River-1-Base open-weight model: 2.66T parameters, 1M-token context, ~$7.5M to train. Benchmarks, license and hardware needs.", "image": ["https://efeyigit.me/blog/media/river-1-base-open-weight-model.png"], "datePublished": "2027-01-01T15:42:00+03:00", "dateModified": "2027-01-01T15:42:00+03:00", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://efeyigit.me/#person", "name": "Efe Yiğit Kaya", "url": "https://efeyigit.me/", "sameAs": ["https://github.com/YigitEfe-DEV", "https://www.linkedin.com/in/efe-yigit-kaya-250392271/"]}, "publisher": {"@type": "Person", "@id": "https://efeyigit.me/#person", "name": "Efe Yiğit Kaya", "url": "https://efeyigit.me/", "sameAs": ["https://github.com/YigitEfe-DEV", "https://www.linkedin.com/in/efe-yigit-kaya-250392271/"]}, "url": "https://efeyigit.me/blog/en/river-1-base-open-weight-model/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://efeyigit.me/blog/en/river-1-base-open-weight-model/"}, "isPartOf": {"@type": "Blog", "@id": "https://efeyigit.me/blog/en/#blog", "name": "Blog: daily tech news, explained", "url": "https://efeyigit.me/blog/en/"}, "keywords": "River-1-Base, open-weight model, River AI, mixture of experts, AI", "wordCount": 1530, "workTranslation": {"@type": "BlogPosting", "url": "https://efeyigit.me/blog/tr/river-1-base-open-weight-model/", "inLanguage": "tr"}, "citation": ["https://river.ai/river-1-base", "https://huggingface.co/riverai-org/River-1-Base", "https://www.implicator.ai/river-ai-river-1-base-open-weight-model-license/", "https://tbreak.com/river-1-base-open-weight-ai-local-hardware/"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "efeyigit.me", "item": "https://efeyigit.me/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://efeyigit.me/blog/en/"}, {"@type": "ListItem", "position": 3, "name": "River-1-Base: How a four-person team trained a 2.66T open-weight model in 60 days", "item": "https://efeyigit.me/blog/en/river-1-base-open-weight-model/"}]}</script>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("motion")</script>
+<script src="/blog/lang.js" defer></script>
+</head>
+<body data-lang="en" data-alt="/blog/tr/river-1-base-open-weight-model/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav__capsule">
+<a class="nav__brand" href="/" aria-label="Efe Yiğit Kaya">Efe</a>
+<nav class="nav__links" aria-label="Blog">
+<a href="/">Home</a><a href="/#projects">Projects</a><a href="/blog/en/" aria-current="page">Blog</a>
+</nav>
+<a class="nav__lang" href="/blog/tr/river-1-base-open-weight-model/" hreflang="tr" lang="tr" data-set-lang="tr">Türkçe</a>
+</div></header>
+<main id="main" class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/en/">← Back to the blog</a></nav>
+<article class="post">
+<header>
+<p class="meta"><time datetime="2027-01-01T15:42:00+03:00">1 January 2027</time> · 8 min read</p>
+<h1>River-1-Base: How a four-person team trained a 2.66T open-weight model in 60 days</h1>
+<p class="lead">River-1-Base open-weight model: 2.66T parameters, 1M-token context, ~$7.5M to train. Benchmarks, license and hardware needs.</p>
+<div class="tags"><a class="tag" href="/blog/en/tag/river-1-base/">River-1-Base</a><a class="tag" href="/blog/en/tag/open-weight-model/">open-weight model</a><a class="tag" href="/blog/en/tag/river-ai/">River AI</a><a class="tag" href="/blog/en/tag/mixture-of-experts/">mixture of experts</a><a class="tag" href="/blog/en/tag/ai/">AI</a></div>
+</header>
+<figure class="cover glass"><img src="/blog/media/river-1-base-open-weight-model.png" alt="Dark navy cover titled “River-1-Base: 4 kişi, 60 gün, 2,66T parametre” (River-1-Base: 4 people, 60 days, 2.66T parameters) with the model’s key specs; on the right, a mixture-of-experts diagram where a token is routed to a few highlighted teal squares out of a large grid of experts." width="1200" height="630" fetchpriority="high" decoding="async"></figure>
+<div class="prose">
+<p>The last day of 2026 brought one of the biggest open releases of the year: River-1-Base, a 2.66-trillion-parameter open-weight base model from the startup River AI, free to download from Hugging Face. According to the company, a team of four built the whole project, including smaller test models and the training software, in about 60 days, for roughly $7.5 million in compute. In this post I look at what the River-1-Base open-weight model actually is, how it works, what its benchmarks do and don’t prove, the license detail that matters most, and what it means for me as a developer who builds open-source tools in TypeScript and Rust.</p>
+<h2 id="what-is-river-1-base">What is River-1-Base?</h2>
+<p>River-1-Base is a base model that River AI announced on December 31, 2026. A base model continues text. It has not been tuned to follow instructions or to chat, so it is not an assistant you can download today and start asking questions. Someone has to post-train it first.</p>
+<p>River says the model focuses on code, math, science and long context. The weights live on Hugging Face at riverai-org/River-1-Base, with no gated access request. According to Implicator.ai, River AI is led by xAI co-founder Igor Babuschkin. It was incorporated in April 2026, raised $1.1 billion in August from investors including Nvidia, and sells a service that trains open models on customers’ own data. It has not named the four people who built the model.</p>
+<p>Babuschkin wrote on X: “River AI succeeded at pretraining a new open weight LLM from scratch that beats any other model we’ve tested against.” Perplexity CEO Aravind Srinivas followed with: “We’re going to start post training on this model shortly and roll it onto Perplexity Computer.” He gave no date.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>River-1-Base is a mixture-of-experts (MoE) model. An MoE model has many small “expert” networks in each layer and routes each token through only a few of them. That keeps the compute per step far smaller than the total parameter count suggests.</p>
+<p>Here are the numbers River published:</p>
+<ul><li><strong>Parameters:</strong> 2.66T total, 52.8B active per token. River calls this 50.4x sparsity and “the highest sparsity of any public autoregressive foundation model.”</li><li><strong>Architecture:</strong> 62 layers, 1,536 routed experts per layer with top-16 routing, plus 2 shared experts per layer.</li><li><strong>Engram memory:</strong> about 235B parameters of “Engram” conditional memory at layers 1 and 30.</li><li><strong>Context:</strong> a native 1,048,576 tokens, so about 1 million.</li><li><strong>Data:</strong> 15.42T tokens, about 4.88 × 10^24 FLOPs of compute.</li><li><strong>Hardware:</strong> 2,304 NVIDIA GB300 GPUs.</li><li><strong>Efficiency:</strong> 57.3% sustained MFU (how much of the hardware’s theoretical throughput was actually used) and a 97.7% median rolling 24-hour goodput.</li></ul>
+<p>Those last two numbers interest me as much as the parameter count. One of the hardest parts of large training runs is keeping expensive GPUs from sitting idle through stalls, failures and restarts. If River’s figures hold up, a very small team kept a very large cluster busy for two months.</p>
+<h2 id="7-5-million-and-60-days-reading-the-numbers-right">$7.5 million and 60 days: reading the numbers right</h2>
+<p>“Four people, 60 days, $7.5 million” makes a great headline, but the figure needs context. River says training took about 1.38 million GB300 GPU-hours. The $7.5 million comes from pricing those hours at an example rate of $5.45 per hour. At steady-state speed, River puts it closer to $6 million.</p>
+<p>As Implicator.ai points out, the number leaves out salaries and earlier experiments, which River doesn’t price. So it would be wrong to say anyone can now train a model like this for $7.5 million. The fair reading is that the final training run cost about that much in compute. Even so, it’s a figure that challenges the idea that frontier-scale pretraining belongs only to the biggest labs.</p>
+<h2 id="what-the-benchmarks-show">What the benchmarks show</h2>
+<p>River compared its model base-to-base against DeepSeek-V4-Pro-Base, which River says was trained on 33T tokens, against River-1-Base’s 15.42T. The headline results:</p>
+<ul><li><strong>SWE-bench Verified Func (232 tasks):</strong> 59.91% for River vs. 44.40% for DeepSeek.</li><li><strong>Aider Polyglot:</strong> 50.22% vs. 48.44%.</li><li><strong>LiveCodeBench:</strong> 43.17% vs. 39.43%.</li><li><strong>MATH (4-shot, 5,000 problems):</strong> 82.18% vs. 71.24%.</li><li><strong>GPQA Diamond:</strong> 57.07% vs. 51.52%.</li><li><strong>MMLU-Pro (5-shot):</strong> 74.34% vs. 71.98%.</li><li><strong>LongBench-v2 (256K):</strong> 50.50% vs. 47.71%.</li></ul>
+<p>The coding gap is large. But every one of these results comes from River’s own evaluations, and no independent benchmark existed at release. River’s own page also lists where the model falls behind: it trails DeepSeek on SimpleQA and TriviaQA, which test factual recall, and on broad non-English web knowledge. On Paloma100, a 100-language test, it scores worse than Kimi K3.1. And because Moonshot has published no public base checkpoint for Kimi K3.1 Pro, River compared against a post-trained model as an approximation. Some commenters on Hacker News also asked whether River’s training data included distillation traces from Kimi and DeepSeek. That’s a question, not a finding, but it’s one more reason to wait for independent tests before drawing big conclusions.</p>
+<h2 id="the-license-detail-that-matters">The license detail that matters</h2>
+<p>The model is open-weight, but it doesn’t ship under an unrestricted open-source license. The River Open Model License allows commercial use, research, fine-tuning, reinforcement learning, distillation and redistribution. River’s announcement describes the one condition as distributed derivatives keeping “River” in their name.</p>
+<p>Implicator.ai reports that the license file reaches further than the announcement. According to its reading, anyone who uses the model or its “outputs or results” to create, train, fine-tune or improve an AI model must put “River-1” at the start of that model’s name, even if the model is never distributed. For comparison, Meta’s Llama 3.1 license has a similar naming clause, but only for models that are distributed or made available. DeepSeek ships V4 Pro under the MIT license, with no naming rule at all.</p>
+<p>The practical takeaway: if you plan to generate synthetic data with River-1-Base and train your own model on it, read the license file itself rather than the announcement.</p>
+<h2 id="can-i-run-it-locally">Can I run it locally?</h2>
+<p>Short answer: no. According to Tbreak, the weights take about 5.32 TB on disk, split across 254 safetensors shards, stored in BF16, with some components at higher precision. River’s serving notes list about 1.71 TiB (roughly 1.88 TB) of compressed GPU memory, plus 437.1 GiB (roughly 469 GB) of host memory for two lookup tables, before any other serving overhead. That’s a multi-server data-center setup. Even a 128 GB Mac Studio is nowhere close.</p>
+<p>For most of us, access to River-1-Base will come through companies that post-train it and serve it behind an API, which is exactly what Perplexity’s announcement hints at.</p>
+<h2 id="what-it-means-for-developers">What it means for developers</h2>
+<p>Reading about this release, I jotted down a few notes for myself.</p>
+<ol><li><strong>Large-scale pretraining isn’t only for huge teams anymore.</strong> Four people pretraining a model at this scale shows what small teams can do with good tooling and solid infrastructure engineering. As someone who builds open-source tools, I find that encouraging. Of course, not everyone has $1.1 billion in funding and 2,304 GB300s. But the message that the bottleneck is infrastructure quality more than headcount is an important one.</li><li><strong>A base model isn’t a product.</strong> Downloading River-1-Base expecting a coding assistant would be a mistake. Its real value is as a strong starting point for teams that will post-train it. I wouldn’t be surprised to see instruction-tuned models and APIs built on it in the coming weeks.</li><li><strong>Test benchmarks against your own work.</strong> A high SWE-bench score doesn’t mean a model will do well in your TypeScript monorepo or your Rust project. Whenever a new model arrives, I turn a few real tasks from my own repositories into a small eval set and compare models on it. When an API built on River shows up, that is the fairest way to try it.</li><li><strong>Long context plus a code focus suits agents.</strong> A native 1-million-token context and code-heavy training point in the right direction for agents that need to read a whole codebase at once. I’m curious how a coding agent built on top of this model will actually perform.</li><li><strong>Read the license against your toolchain.</strong> If model outputs flow through your data pipeline, a clause about “outputs” can affect the whole chain. In my open-source projects I list the licenses of the models I use in the README, and with a naming requirement like River’s, that matters even more.</li></ol>
+<h2 id="conclusion">Conclusion</h2>
+<p>River-1-Base raises an interesting question about scale and team size in AI: if four people can pretrain a model this large in two months on about $7.5 million of compute, how does the competition change? The company’s results look strong, especially in code and math, but they are all River’s own tests, and independent evaluations haven’t arrived yet. The license also reaches further than the announcement says. My advice as a developer: be excited, but wait for independent benchmarks, read the license yourself, and once an API appears, try the model on your own real tasks.</p>
+</div>
+<section class="sources glass"><h2>Sources</h2><ul><li><a href="https://river.ai/river-1-base" rel="noopener" target="_blank">River AI, River-1-Base</a></li><li><a href="https://huggingface.co/riverai-org/River-1-Base" rel="noopener" target="_blank">Hugging Face, River-1-Base model card</a></li><li><a href="https://www.implicator.ai/river-ai-river-1-base-open-weight-model-license/" rel="noopener" target="_blank">Implicator.ai, River AI Releases River-1-Base, a 2.66T Open-Weight Model</a></li><li><a href="https://tbreak.com/river-1-base-open-weight-ai-local-hardware/" rel="noopener" target="_blank">Tbreak, River-1-Base: 2.66T Open-Weight AI Model and Local Hardware Needs</a></li></ul></section>
+</article>
+</main>
+<footer class="foot"><p>© 2027 Efe Yiğit Kaya. Built and shipped from Eskişehir.</p>
+<nav aria-label="Footer"><a href="https://github.com/YigitEfe-DEV">GitHub</a><a href="/blog/en/feed.xml">RSS</a><a href="/">efeyigit.me</a></nav></footer>
+</body>
+</html>

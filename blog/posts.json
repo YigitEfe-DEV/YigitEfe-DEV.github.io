@@ -1,5 +1,17 @@
 [
  {
+  "slug": "river-1-base-open-weight-model",
+  "date": "2027-01-01T15:42:00+03:00",
+  "langs": [
+   "en",
+   "tr"
+  ],
+  "title": {
+   "en": "River-1-Base: How a four-person team trained a 2.66T open-weight model in 60 days",
+   "tr": "River-1-Base çıktı: 4 kişilik ekip 60 günde 2,66 trilyon parametreli açık ağırlıklı model eğitti"
+  }
+ },
+ {
   "slug": "chatgpt-desktop-code-upload-privacy-bug",
   "date": "2027-01-01T09:42:00+03:00",
   "langs": [
