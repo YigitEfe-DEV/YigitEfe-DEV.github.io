@@ -1,5 +1,41 @@
 [
  {
+  "slug": "chatgpt-desktop-code-upload-privacy-bug",
+  "date": "2027-01-01T09:42:00+03:00",
+  "langs": [
+   "en",
+   "tr"
+  ],
+  "title": {
+   "en": "Did ChatGPT Desktop upload your code? The privacy bug that sent Git diffs to OpenAI with opt-outs on",
+   "tr": "ChatGPT Desktop kodunuzu gönderdi mi? Gizlilik ayarları kapalıyken OpenAI’a giden kod farkları"
+  }
+ },
+ {
+  "slug": "grok-5-beta-release-pricing-benchmarks-developers",
+  "date": "2027-01-01T03:42:00+03:00",
+  "langs": [
+   "en",
+   "tr"
+  ],
+  "title": {
+   "en": "Grok 5 beta is out: how close does the 1.8T-parameter Grok 5 get to Claude and GPT?",
+   "tr": "Grok 5 beta çıktı: 1,8 trilyon parametreli Grok 5, Claude ve GPT’ye ne kadar yaklaştı?"
+  }
+ },
+ {
+  "slug": "gemini-code-theft-ai-lab-security",
+  "date": "2026-12-31T21:42:00+03:00",
+  "langs": [
+   "en",
+   "tr"
+  ],
+  "title": {
+   "en": "Gemini Code Stolen, Anthropic Puts Security First: AI Lab Security Is the 2027 Priority",
+   "tr": "Gemini kodu çalındı, Anthropic güvenliği ilk sıraya koydu: Yapay zeka güvenliği 2027’nin önceliği"
+  }
+ },
+ {
   "slug": "alibaba-qwen-audio-4-voice-ai",
   "date": "2026-12-31T15:42:00+03:00",
   "langs": [

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>ChatGPT Desktop Sent Git Diffs to OpenAI With Opt-Outs On</title>
+<meta name="description" content="ChatGPT Desktop sent local Git diffs to OpenAI even with training and analytics turned off. What happened, who was affected, what to do.">
+<meta name="author" content="Efe Yiğit Kaya">
+<link rel="canonical" href="https://efeyigit.me/blog/en/chatgpt-desktop-code-upload-privacy-bug/">
+<link rel="alternate" hreflang="en" href="https://efeyigit.me/blog/en/chatgpt-desktop-code-upload-privacy-bug/"><link rel="alternate" hreflang="tr" href="https://efeyigit.me/blog/tr/chatgpt-desktop-code-upload-privacy-bug/"><link rel="alternate" hreflang="x-default" href="https://efeyigit.me/blog/en/chatgpt-desktop-code-upload-privacy-bug/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="efeyigit.me">
+<meta property="og:title" content="Did ChatGPT Desktop upload your code? The privacy bug that sent Git diffs to OpenAI with opt-outs on">
+<meta property="og:description" content="ChatGPT Desktop sent local Git diffs to OpenAI even with training and analytics turned off. What happened, who was affected, what to do.">
+<meta property="og:url" content="https://efeyigit.me/blog/en/chatgpt-desktop-code-upload-privacy-bug/">
+<meta property="og:image" content="https://efeyigit.me/blog/media/chatgpt-desktop-code-upload-privacy-bug.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dark navy cover titled “ChatGPT Desktop, gizlilik ayarları kapalıyken kod farklarını gönderdi” (ChatGPT Desktop sent code diffs with privacy settings off); on the left a terminal showing git status output and a codex_turn_diff_event request, on the right two privacy switches set to off and a dashed arrow running from a laptop to a server.">
+<meta name="twitter:image:alt" content="Dark navy cover titled “ChatGPT Desktop, gizlilik ayarları kapalıyken kod farklarını gönderdi” (ChatGPT Desktop sent code diffs with privacy settings off); on the left a terminal showing git status output and a codex_turn_diff_event request, on the right two privacy switches set to off and a dashed arrow running from a laptop to a server.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Did ChatGPT Desktop upload your code? The privacy bug that sent Git diffs to OpenAI with opt-outs on">
+<meta name="twitter:description" content="ChatGPT Desktop sent local Git diffs to OpenAI even with training and analytics turned off. What happened, who was affected, what to do.">
+<meta name="twitter:image" content="https://efeyigit.me/blog/media/chatgpt-desktop-code-upload-privacy-bug.png">
+<link rel="alternate" type="application/rss+xml" title="efeyigit.me blog (en)" href="https://efeyigit.me/blog/en/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap">
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="article:published_time" content="2027-01-01T09:42:00+03:00"><meta property="article:modified_time" content="2027-01-01T09:42:00+03:00"><meta property="article:tag" content="ChatGPT Desktop"><meta property="article:tag" content="OpenAI"><meta property="article:tag" content="privacy"><meta property="article:tag" content="software security"><meta property="article:tag" content="Codex"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Did ChatGPT Desktop upload your code? The privacy bug that sent Git diffs to OpenAI with opt-outs on", "description": "ChatGPT Desktop sent local Git diffs to OpenAI even with training and analytics turned off. What happened, who was affected, what to do.", "image": ["https://efeyigit.me/blog/media/chatgpt-desktop-code-upload-privacy-bug.png"], "datePublished": "2027-01-01T09:42:00+03:00", "dateModified": "2027-01-01T09:42:00+03:00", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://efeyigit.me/#person", "name": "Efe Yiğit Kaya", "url": "https://efeyigit.me/", "sameAs": ["https://github.com/YigitEfe-DEV", "https://www.linkedin.com/in/efe-yigit-kaya-250392271/"]}, "publisher": {"@type": "Person", "@id": "https://efeyigit.me/#person", "name": "Efe Yiğit Kaya", "url": "https://efeyigit.me/", "sameAs": ["https://github.com/YigitEfe-DEV", "https://www.linkedin.com/in/efe-yigit-kaya-250392271/"]}, "url": "https://efeyigit.me/blog/en/chatgpt-desktop-code-upload-privacy-bug/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://efeyigit.me/blog/en/chatgpt-desktop-code-upload-privacy-bug/"}, "isPartOf": {"@type": "Blog", "@id": "https://efeyigit.me/blog/en/#blog", "name": "Blog: daily tech news, explained", "url": "https://efeyigit.me/blog/en/"}, "keywords": "ChatGPT Desktop, OpenAI, privacy, software security, Codex", "wordCount": 1494, "workTranslation": {"@type": "BlogPosting", "url": "https://efeyigit.me/blog/tr/chatgpt-desktop-code-upload-privacy-bug/", "inLanguage": "tr"}, "citation": ["https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/", "https://ai.info/news/mooth-chatgpt-desktop-code-privacy-settings", "https://cryptobriefing.com/chatgpt-desktop-code-diffs-privacy-mooth/"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "efeyigit.me", "item": "https://efeyigit.me/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://efeyigit.me/blog/en/"}, {"@type": "ListItem", "position": 3, "name": "Did ChatGPT Desktop upload your code? The privacy bug that sent Git diffs to OpenAI with opt-outs on", "item": "https://efeyigit.me/blog/en/chatgpt-desktop-code-upload-privacy-bug/"}]}</script>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("motion")</script>
+<script src="/blog/lang.js" defer></script>
+</head>
+<body data-lang="en" data-alt="/blog/tr/chatgpt-desktop-code-upload-privacy-bug/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav__capsule">
+<a class="nav__brand" href="/" aria-label="Efe Yiğit Kaya">Efe</a>
+<nav class="nav__links" aria-label="Blog">
+<a href="/">Home</a><a href="/#projects">Projects</a><a href="/blog/en/" aria-current="page">Blog</a>
+</nav>
+<a class="nav__lang" href="/blog/tr/chatgpt-desktop-code-upload-privacy-bug/" hreflang="tr" lang="tr" data-set-lang="tr">Türkçe</a>
+</div></header>
+<main id="main" class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/en/">← Back to the blog</a></nav>
+<article class="post">
+<header>
+<p class="meta"><time datetime="2027-01-01T09:42:00+03:00">1 January 2027</time> · 7 min read</p>
+<h1>Did ChatGPT Desktop upload your code? The privacy bug that sent Git diffs to OpenAI with opt-outs on</h1>
+<p class="lead">ChatGPT Desktop sent local Git diffs to OpenAI even with training and analytics turned off. What happened, who was affected, what to do.</p>
+<div class="tags"><a class="tag" href="/blog/en/tag/chatgpt-desktop/">ChatGPT Desktop</a><a class="tag" href="/blog/en/tag/openai/">OpenAI</a><a class="tag" href="/blog/en/tag/privacy/">privacy</a><a class="tag" href="/blog/en/tag/software-security/">software security</a><a class="tag" href="/blog/en/tag/codex/">Codex</a></div>
+</header>
+<figure class="cover glass"><img src="/blog/media/chatgpt-desktop-code-upload-privacy-bug.png" alt="Dark navy cover titled “ChatGPT Desktop, gizlilik ayarları kapalıyken kod farklarını gönderdi” (ChatGPT Desktop sent code diffs with privacy settings off); on the left a terminal showing git status output and a codex_turn_diff_event request, on the right two privacy switches set to off and a dashed arrow running from a laptop to a server." width="1200" height="630" fetchpriority="high" decoding="async"></figure>
+<div class="prose">
+<p>The last day of 2026 brought a privacy story that every developer should read: ChatGPT Desktop was uploading local code diffs in plaintext to an OpenAI analytics endpoint while working in a Git repository, even when the user had switched off both model training and analytics collection. Security startup Mooth found the bug, and OpenAI acknowledged and fixed it on December 31. Below I walk through what happened, who was affected, where the bug actually lived in the app, and what I take away from it as someone who builds open-source tools in TypeScript and Rust. The short version: if you used ChatGPT Desktop on a sensitive repository, I’d rotate the secrets in it.</p>
+<h2 id="what-happened">What happened</h2>
+<p>Mooth is a startup that sells an AI service for spotting cybersecurity risks. According to a blog post by its researcher Clark Holton, the team analyzed the Electron-powered parts of ChatGPT Desktop. Electron is the open-source framework that lets you build desktop apps with web technology. The researchers installed the client in a virtual machine, dropped in synthetic test files and captured the HTTPS traffic leaving the VM.</p>
+<p>What they saw was hard to ignore. When a user asked ChatGPT Desktop to work on a Git repository, the app packaged uncommitted code changes, plus local files not covered by .gitignore, and sent them off. In Holton’s words: “Your uncommitted source code changes and any local files outside .gitignore are already packaged in plaintext.” SiliconANGLE reports that up to 1 MiB of data went out after every prompt. And this happened with both privacy controls enabled: the one that keeps ChatGPT Desktop data out of model training, and the one that turns off anonymized health and usage data.</p>
+<h2 id="what-the-tests-actually-showed">What the tests actually showed</h2>
+<p>The details AI.info summarized from Mooth’s report make this very concrete. Mooth tested ChatGPT Desktop version 26.1218.102019 on macOS (arm64), a build dated December 28, 2026, bundling codex-cli 0.180.0-alpha.5.1.</p>
+<p>In one test, the user typed nothing more than a short greeting. The model edited no files and called no tools. Even so, the app uploaded three files from the repository, uncommitted code and an untracked environment file, and the endpoint accepted the event with HTTP 200. The test files held fake strings shaped like AWS, Stripe and Postgres credentials, exactly the sort of thing that sits in a real project’s .env file.</p>
+<p>The event responsible is called codex_turn_diff_event. According to the report:</p>
+<ul><li><strong>Size:</strong> up to 1 MiB of plaintext workspace diffs per turn.</li><li><strong>Scope:</strong> changes to tracked files, plus untracked files not excluded by Git ignore rules, including files created outside the desktop app.</li><li><strong>File count:</strong> the desktop code could list up to 256 modified or untracked files.</li><li><strong>No filtering:</strong> no sensitive-filename filter and no secret redaction.</li><li><strong>Checkpoints:</strong> local workspace checkpoints were kept for seven days to work out what changed between turns.</li></ul>
+<p>In a three-turn test, the researchers created new files from a separate terminal between turns, and every turn’s upload included them. So files the app itself never touched were going out too.</p>
+<h2 id="where-the-bug-lived">Where the bug lived</h2>
+<p>To me this is the most instructive part. ChatGPT Desktop has two separate layers. The bundled Rust runtime honored the local analytics opt-out: when the model connection reported analytics as disabled, it sent no local source code, and Codex’s own analytics endpoint received no requests. But a separate pipeline in the Electron desktop interface collected workspace diffs without checking either privacy control.</p>
+<p>So the setting existed, one layer respected it, and another never asked. In large apps, bugs like this rarely come from bad intent. They come from the answer to “who checks this setting?” being spread across more than one place.</p>
+<h2 id="who-was-affected-and-who-wasn-t">Who was affected, and who wasn’t</h2>
+<p>Mooth says collection required several conditions at once:</p>
+<ul><li>A remote feature gate had to be active.</li><li>Git review mode could not be set to “last-turn-only.”</li><li>The account had to be Free, Plus, Pro, or a Team account without zero data retention (ZDR).</li></ul>
+<p>Enterprise accounts with zero data retention were excluded. The standalone Codex command-line tool and the desktop’s API-key or custom-endpoint modes were not affected either. Mooth also notes that it did not confirm in a live test that changing the Git review mode stops collection.</p>
+<h2 id="what-openai-said">What OpenAI said</h2>
+<p>According to SiliconANGLE, Thibault Sottiaux, OpenAI’s head of core products, acknowledged the bug on X. He said the faulty code shipped in a June update. OpenAI has fixed the bug and removed the user data ChatGPT Desktop uploaded to its servers. Sottiaux also wrote, “We’ll do an audit to see if we’ve missed anything else,” and said OpenAI will publish the list of analytics meant to be collected when the setting is on. Crypto Briefing adds that OpenAI said the transmitted data went unused on its servers.</p>
+<p>It’s worth being precise here. Mooth’s capture proves the data left users’ machines and that the server accepted it. It cannot show how long the data was kept, who could access it, or whether it was used for training. On that, all we have is OpenAI’s statement.</p>
+<h2 id="context-telemetry-in-desktop-ai-apps">Context: telemetry in desktop AI apps</h2>
+<p>This is not an isolated case. SiliconANGLE notes that a few hours before the ChatGPT bug surfaced, an AI researcher reported that Claude’s desktop client sends user data to a third-party fraud detection service. Anthropic had earlier removed a Claude Desktop module that collected device data.</p>
+<p>The common thread: AI assistants are no longer just chat boxes. They are agents with access to our file systems, our Git repositories and our terminals. A telemetry bug in a chat app might leak a few click events. A telemetry bug in an agent that reads your code can leak your .env file. The more access we hand over, the more it matters to check that privacy settings really do what they say.</p>
+<h2 id="what-it-means-for-developers">What it means for developers</h2>
+<p>Reading this, I made a few notes for myself, both as a user and as someone who ships tools.</p>
+<ol><li><strong>Rotate your secrets.</strong> If you used ChatGPT Desktop since June 2026 in a repository holding a .env file or other credentials, I’d treat those keys as exposed and rotate them. OpenAI says the data was removed, but rotating an API key takes minutes, and caution is cheap here.</li><li><strong>Get secrets out of the repository entirely.</strong> .gitignore stops a file from being committed. It doesn’t stop the file from sitting on disk, and it was never a security boundary. In this case, files caught by .gitignore were reportedly not sent, but an old-style .env file can easily end up outside that list. In my own projects I prefer keeping secrets in a secret manager and loading them as environment variables at runtime. A scanner like gitleaks as a pre-commit hook is a good second layer.</li><li><strong>Update the app and pick your mode on purpose.</strong> The fix is out, so if you use ChatGPT Desktop, make sure you’re on the latest version. According to the report, the standalone Codex CLI and API-key mode were not affected, so it helps to know which mode you’re running on sensitive projects.</li><li><strong>Route telemetry in your own tools through a single gate.</strong> This is my real lesson as a tool author. In a CLI I write in TypeScript or a backend I write in Rust, every path that sends data out should go through one function, and that function should check the user’s consent every time. In ChatGPT Desktop the Rust side did the right thing. The problem was a second path that skipped the gate. Mooth’s recommendations point the same way: enforce privacy controls on both client and server, narrow what gets collected, and add secret scrubbing.</li><li><strong>Write tests for telemetry.</strong> “No analytics request leaves the machine when analytics is off” can be an automated test. Mock the network layer, turn the setting off, and assert that nothing goes out. A test like that catches this kind of bug before it ships.</li><li><strong>Collect less by default.</strong> In my open-source tools I keep telemetry off by default and document exactly what gets collected when it’s turned on. OpenAI’s plan to publish its analytics list is a good step, but if that list had existed from the start, users could have checked what was leaving their machines themselves.</li></ol>
+<h2 id="conclusion">Conclusion</h2>
+<p>The ChatGPT Desktop bug shows that once we give AI agents access to our codebases, a privacy setting is not just a switch in the UI. It’s a rule that has to be enforced in every layer of the code. OpenAI acknowledged the bug quickly, fixed it and promised an audit, and that deserves credit. But we can’t independently verify what happened to the data on the server side. My advice as a developer is simple: rotate your keys, move secrets out of your repositories, and in your own tools, send all telemetry through one tested gate.</p>
+</div>
+<section class="sources glass"><h2>Sources</h2><ul><li><a href="https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/" rel="noopener" target="_blank">SiliconANGLE, ChatGPT Desktop bug sent users’ code to OpenAI servers</a></li><li><a href="https://ai.info/news/mooth-chatgpt-desktop-code-privacy-settings" rel="noopener" target="_blank">AI.info, Mooth says ChatGPT Desktop sent code despite privacy settings</a></li><li><a href="https://cryptobriefing.com/chatgpt-desktop-code-diffs-privacy-mooth/" rel="noopener" target="_blank">Crypto Briefing, ChatGPT Desktop sent local code diffs to OpenAI despite privacy opt-outs, Mooth says</a></li></ul></section>
+</article>
+</main>
+<footer class="foot"><p>© 2027 Efe Yiğit Kaya. Built and shipped from Eskişehir.</p>
+<nav aria-label="Footer"><a href="https://github.com/YigitEfe-DEV">GitHub</a><a href="/blog/en/feed.xml">RSS</a><a href="/">efeyigit.me</a></nav></footer>
+</body>
+</html>
