@@ -133,8 +133,10 @@ def markdown(md):
             out.append("<p>" + inline(" ".join(para)) + "</p>")
             para = []
         if lst:
-            tag, items = lst
-            out.append("<%s>%s</%s>" % (tag, "".join("<li>" + inline(x) + "</li>" for x in items), tag))
+            tag, items = lst[0], lst[1]
+            start = lst[2] if len(lst) > 2 else 1
+            attr = ' start="%d"' % start if tag == "ol" and start != 1 else ""
+            out.append("<%s%s>%s</%s>" % (tag, attr, "".join("<li>" + inline(x) + "</li>" for x in items), tag))
             lst = None
         if quote:
             out.append("<blockquote><p>" + inline(" ".join(quote)) + "</p></blockquote>")
@@ -170,7 +172,7 @@ def markdown(md):
             if para or quote or (lst and lst[0] != tag):
                 flush()
             if not lst:
-                lst = (tag, [])
+                lst = (tag, [], int(s.split(".")[0]) if tag == "ol" else 1)
             lst[1].append(re.sub(r"^([-*]|\d+\.) ", "", s))
         elif s in ("---", "***"):
             flush()

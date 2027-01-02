@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Plaud veri ihlali: ses kayıtları ve özetlere erişildi</title>
+<meta name="description" content="Plaud veri ihlalinde ses kayıtları, transkriptler ve AI özetleri erişildi. Ne oldu, kullanıcılar ne yapmalı, geliştiriciler ne öğrenmeli?">
+<meta name="author" content="Efe Yiğit Kaya">
+<link rel="canonical" href="https://efeyigit.me/blog/tr/plaud-data-breach-recordings-transcripts/">
+<link rel="alternate" hreflang="en" href="https://efeyigit.me/blog/en/plaud-data-breach-recordings-transcripts/"><link rel="alternate" hreflang="tr" href="https://efeyigit.me/blog/tr/plaud-data-breach-recordings-transcripts/"><link rel="alternate" hreflang="x-default" href="https://efeyigit.me/blog/en/plaud-data-breach-recordings-transcripts/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="efeyigit.me">
+<meta property="og:title" content="Plaud veri ihlali: Yapay zeka ses kaydedicisinin kayıtlarına erişildi, geliştiriciler için dersler">
+<meta property="og:description" content="Plaud veri ihlalinde ses kayıtları, transkriptler ve AI özetleri erişildi. Ne oldu, kullanıcılar ne yapmalı, geliştiriciler ne öğrenmeli?">
+<meta property="og:url" content="https://efeyigit.me/blog/tr/plaud-data-breach-recordings-transcripts/">
+<meta property="og:image" content="https://efeyigit.me/blog/media/plaud-data-breach-recordings-transcripts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Koyu arka planda kilidi açık bir bulut simgesi ve altında ses dalgası çizilmiş üç dosya; yanında “Plaud veri ihlali: AI ses kayıtları ve özetler erişildi” başlığı.">
+<meta name="twitter:image:alt" content="Koyu arka planda kilidi açık bir bulut simgesi ve altında ses dalgası çizilmiş üç dosya; yanında “Plaud veri ihlali: AI ses kayıtları ve özetler erişildi” başlığı.">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plaud veri ihlali: Yapay zeka ses kaydedicisinin kayıtlarına erişildi, geliştiriciler için dersler">
+<meta name="twitter:description" content="Plaud veri ihlalinde ses kayıtları, transkriptler ve AI özetleri erişildi. Ne oldu, kullanıcılar ne yapmalı, geliştiriciler ne öğrenmeli?">
+<meta name="twitter:image" content="https://efeyigit.me/blog/media/plaud-data-breach-recordings-transcripts.png">
+<link rel="alternate" type="application/rss+xml" title="efeyigit.me blog (tr)" href="https://efeyigit.me/blog/tr/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap">
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="article:published_time" content="2027-01-02T09:45:00+03:00"><meta property="article:modified_time" content="2027-01-02T09:45:00+03:00"><meta property="article:tag" content="veri ihlali"><meta property="article:tag" content="siber güvenlik"><meta property="article:tag" content="Plaud"><meta property="article:tag" content="yapay zeka"><meta property="article:tag" content="AWS"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Plaud veri ihlali: Yapay zeka ses kaydedicisinin kayıtlarına erişildi, geliştiriciler için dersler", "description": "Plaud veri ihlalinde ses kayıtları, transkriptler ve AI özetleri erişildi. Ne oldu, kullanıcılar ne yapmalı, geliştiriciler ne öğrenmeli?", "image": ["https://efeyigit.me/blog/media/plaud-data-breach-recordings-transcripts.png"], "datePublished": "2027-01-02T09:45:00+03:00", "dateModified": "2027-01-02T09:45:00+03:00", "inLanguage": "tr", "author": {"@type": "Person", "@id": "https://efeyigit.me/#person", "name": "Efe Yiğit Kaya", "url": "https://efeyigit.me/", "sameAs": ["https://github.com/YigitEfe-DEV", "https://www.linkedin.com/in/efe-yigit-kaya-250392271/"]}, "publisher": {"@type": "Person", "@id": "https://efeyigit.me/#person", "name": "Efe Yiğit Kaya", "url": "https://efeyigit.me/", "sameAs": ["https://github.com/YigitEfe-DEV", "https://www.linkedin.com/in/efe-yigit-kaya-250392271/"]}, "url": "https://efeyigit.me/blog/tr/plaud-data-breach-recordings-transcripts/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://efeyigit.me/blog/tr/plaud-data-breach-recordings-transcripts/"}, "isPartOf": {"@type": "Blog", "@id": "https://efeyigit.me/blog/tr/#blog", "name": "Blog: günlük teknoloji haberleri, sade anlatımla", "url": "https://efeyigit.me/blog/tr/"}, "keywords": "veri ihlali, siber güvenlik, Plaud, yapay zeka, AWS", "wordCount": 1214, "translationOfWork": {"@type": "BlogPosting", "url": "https://efeyigit.me/blog/en/plaud-data-breach-recordings-transcripts/", "inLanguage": "en"}, "citation": ["https://security.plaud.ai/notice", "https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/", "https://letsdatascience.com/news/plaud-discloses-breach-of-customer-recordings-transcriptions-a69299a6", "https://finance.biggo.com/news/91bbb931-ac38-41f5-b750-571e099e8849"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "efeyigit.me", "item": "https://efeyigit.me/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://efeyigit.me/blog/tr/"}, {"@type": "ListItem", "position": 3, "name": "Plaud veri ihlali: Yapay zeka ses kaydedicisinin kayıtlarına erişildi, geliştiriciler için dersler", "item": "https://efeyigit.me/blog/tr/plaud-data-breach-recordings-transcripts/"}]}</script>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("motion")</script>
+<script src="/blog/lang.js" defer></script>
+</head>
+<body data-lang="tr" data-alt="/blog/en/plaud-data-breach-recordings-transcripts/">
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="nav"><div class="nav__capsule">
+<a class="nav__brand" href="/" aria-label="Efe Yiğit Kaya">Efe</a>
+<nav class="nav__links" aria-label="Blog">
+<a href="/">Ana sayfa</a><a href="/#projects">Projeler</a><a href="/blog/tr/" aria-current="page">Blog</a>
+</nav>
+<a class="nav__lang" href="/blog/en/plaud-data-breach-recordings-transcripts/" hreflang="en" lang="en" data-set-lang="en">English</a>
+</div></header>
+<main id="main" class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/tr/">← Bloga dön</a></nav>
+<article class="post">
+<header>
+<p class="meta"><time datetime="2027-01-02T09:45:00+03:00">2 Ocak 2027</time> · 6 dk okuma</p>
+<h1>Plaud veri ihlali: Yapay zeka ses kaydedicisinin kayıtlarına erişildi, geliştiriciler için dersler</h1>
+<p class="lead">Plaud veri ihlalinde ses kayıtları, transkriptler ve AI özetleri erişildi. Ne oldu, kullanıcılar ne yapmalı, geliştiriciler ne öğrenmeli?</p>
+<div class="tags"><a class="tag" href="/blog/tr/tag/veri-ihlali/">veri ihlali</a><a class="tag" href="/blog/tr/tag/siber-guvenlik/">siber güvenlik</a><a class="tag" href="/blog/tr/tag/plaud/">Plaud</a><a class="tag" href="/blog/tr/tag/yapay-zeka/">yapay zeka</a><a class="tag" href="/blog/tr/tag/aws/">AWS</a></div>
+</header>
+<figure class="cover glass"><img src="/blog/media/plaud-data-breach-recordings-transcripts.png" alt="Koyu arka planda kilidi açık bir bulut simgesi ve altında ses dalgası çizilmiş üç dosya; yanında “Plaud veri ihlali: AI ses kayıtları ve özetler erişildi” başlığı." width="1200" height="630" fetchpriority="high" decoding="async"></figure>
+<div class="prose">
+<p>Plaud veri ihlali, yılın ilk günlerinin en çok konuşulan güvenlik haberi oldu. Yapay zeka destekli not alma ve ses kaydı cihazlarıyla tanınan Plaud, 31 Aralık 2026’da yayımladığı güvenlik duyurusunda, yetkisiz bir kişinin bazı müşterilerin ses kayıtlarına, transkriptlerine ve yapay zekanın ürettiği özetlere eriştiğini açıkladı. Şirkete göre erişim, AWS üzerindeki bulut depolamasının “sınırlı bir bölümünde” gerçekleşti.</p>
+<p>Bu yazıda önce neyin olduğunu kaynaklara dayanarak özetleyeceğim, sonra Plaud kullanıyorsan ne yapabileceğini anlatacağım. Son bölümde de kendi açık kaynak araçlarımı TypeScript ve Rust ile yazan bir geliştirici olarak, ses ve metin verisi saklayan her yapay zeka ürünü için bu olaydan çıkardığım dersleri paylaşacağım.</p>
+<h2 id="plaud-veri-ihlalinde-ne-oldu">Plaud veri ihlalinde ne oldu?</h2>
+<p>Plaud’un <a href="https://security.plaud.ai/notice" rel="noopener" target="_blank">resmi güvenlik duyurusuna</a> göre olayın zaman çizelgesi şöyle:</p>
+<ul><li><strong>15 Aralık 2026:</strong> Plaud, AWS bulut depolamasının sınırlı bir bölümünde olası yetkisiz bir etkinlik fark etti. Erişimi kapattı, kolluk kuvvetlerine bildirdi ve bağımsız siber güvenlik uzmanlarıyla çalışmaya başladı.</li><li><strong>31 Aralık 2026:</strong> Şirket, bir grup müşteri çalışma alanına ait belirli dosyaların etkilendiğini belirledi ve duyuruyu yayımladı. Müşterilere e-postalar aşamalı olarak gönderilmeye başlandı.</li></ul>
+<p>Erişilen veriler ses kayıtları, bu kayıtların transkriptleri ve yapay zekanın hazırladığı özetler. Plaud’un kendi ifadesiyle “etkilenen bilgiler kişiden kişiye değişiyor”. Şirket, bugüne kadar etkilenen verilerin herhangi bir şekilde kötüye kullanıldığına dair bir kanıt görmediğini söylüyor.</p>
+<p>Duyuruda cevapsız kalan sorular da var. <a href="https://letsdatascience.com/news/plaud-discloses-breach-of-customer-recordings-transcriptions-a69299a6" rel="noopener" target="_blank">Let’s Data Science</a> ve <a href="https://finance.biggo.com/news/91bbb931-ac38-41f5-b750-571e099e8849" rel="noopener" target="_blank">BigGo Finance</a> haberlerine göre şunlar henüz açıklanmadı:</p>
+<ul><li>Kaç müşterinin ya da kaç dosyanın etkilendiği</li><li>Saldırganın depolamaya nasıl eriştiği</li><li>Verilerin şirket dışına çıkarılıp çıkarılmadığı</li><li>Her kullanıcının hangi dosyalarının etkilendiği</li></ul>
+<p>Son madde önemli. <a href="https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/" rel="noopener" target="_blank">9to5Mac’in haberine</a> göre duyuru sayfasına giriş yapmak şimdilik hangi dosyaların etkilendiğini göstermiyor. Plaud bu bilgiyi yakında uygulama içinde her kullanıcıya özel olarak vermeyi planladığını ve bunu en önemli önceliği saydığını söylüyor.</p>
+<h2 id="tespit-ile-bildirim-arasındaki-16-gün">Tespit ile bildirim arasındaki 16 gün</h2>
+<p>Haberlerde en çok dikkat çeken ayrıntı, tespit ile müşteri bildirimi arasındaki 16 günlük fark. Plaud bu süreyi, etkilenen kişileri ve olayın kapsamını doğru belirlemek için gerekli gördüğünü söylüyor.</p>
+<p>BigGo Finance’in haberi ise bir noktanın altını çiziyor. Plaud’un kurumsal veri işleme sözleşmesi, güvenlik olaylarının “gecikmeden” ve 72 saat içinde yazılı olarak bildirilmesini öngörüyor. Ama şirket bu 72 saatlik sürenin hangi andan itibaren başladığını açıklamadı. Yani 15 Aralık’taki “olası etkinlik” tespiti mi, yoksa 31 Aralık’taki “dosyalar etkilendi” kararı mı esas alındı, bilmiyoruz.</p>
+<p>Bu fark kurumsal müşteriler için önemli. Plaud kendini, müşteriler adına kişisel veri işleyen bir “veri işleyen” olarak tanımlıyor. Ekip hesabıyla Plaud kullanan bir şirket, kendi müşterilerine ya da düzenleyicilere karşı kendi bildirim yükümlülüklerini taşıyor. Plaud, ekip çalışma alanı yöneticilerini doğrudan bilgilendirdiğini söylüyor. Ekip üyelerine de yöneticileriyle iletişime geçmelerini öneriyor.</p>
+<h2 id="plaud-kullanıyorsan-ne-yapabilirsin">Plaud kullanıyorsan ne yapabilirsin?</h2>
+<p>Plaud’un duyurusunda kullanıcılara yönelik birkaç net öneri var:</p>
+<ul><li><strong>E-postanı kontrol et:</strong> Plaud bildirim e-postalarını aşamalı olarak gönderiyor. Bu yüzden spam klasörüne de bakmakta fayda var. Gönderen adresini duyurudaki resmi adresle karşılaştır.</li><li><strong>Beklenmedik mesajlara dikkat et:</strong> Olayı bahane eden oltalama girişimleri beklenebilir. Plaud, şifre, doğrulama kodu ya da tam ödeme bilgisi asla istemeyeceğini söylüyor.</li><li><strong>İki adımlı doğrulamayı aç:</strong> Hesap ayarlarında ücretsiz olarak sunuluyor.</li><li><strong>Yalnızca resmi adresleri kullan:</strong> Gelen e-postadaki bağlantıya tıklama; Plaud’un resmi adreslerini ve destek sayfasını duyurunun kendisinden kontrol et.</li></ul>
+<p>Plaud etkilenen kullanıcılara telafi de sunuyor. Etkilenen kişisel çalışma alanlarına 90 gün ücretsiz üyelik veriliyor: Starter kullanıcılarına Pro, Pro ve Unlimited kullanıcılarına mevcut planlarında 90 ek gün. Etkilenen ekip çalışma alanlarının aboneliği de 90 gün uzatılıyor. Standart iade politikası geçerliliğini koruyor.</p>
+<p>Bir ayrıntı daha var. Plaud, müşteri verilerini varsayılan olarak kendi yapay zeka modellerini eğitmek için kullanmadığını ve alt işleyicilerinin de kullanmasına izin vermediğini söylüyor. Bu tercih isteğe bağlı olarak açılabiliyor. Ancak BigGo Finance’in belirttiği gibi, uygulamadaki “Private Cloud Sync” ayarının erişilen verilerle ilişkisi açıklanmadı. Senkronizasyonu kapalı olanların etkilenmediği de söylenmedi.</p>
+<h2 id="yapay-zeka-not-alma-ürünleri-nasıl-çalışıyor">Yapay zeka not alma ürünleri nasıl çalışıyor?</h2>
+<p>Bu tür ürünlerin çoğunda akış benzer. Cihaz ya da uygulama sesi kaydediyor, kayıt buluta yükleniyor, orada konuşma tanıma modeli sesi metne çeviriyor, ardından bir dil modeli bu metinden özet, yapılacaklar listesi ya da toplantı notu çıkarıyor. Sonuçlar da kullanıcının hesabında, yine bulutta saklanıyor.</p>
+<p>Bu mimarinin avantajı açık: güçlü modeller küçük bir cihazda çalışamaz, bulutta çalışır. Dezavantajı da aynı yerden geliyor. Bir kullanıcının aylarca biriken toplantıları, görüşmeleri ve notları tek bir depolama hizmetinde duruyor. O depolamanın bir bölümüne erişen biri, ses dosyalarını, onların metnini ve özetlerini aynı anda görebiliyor. Plaud olayında erişilen üç veri türünün tam olarak bunlar olması tesadüf değil.</p>
+<h2 id="neden-bu-ihlal-sıradan-bir-sızıntıdan-daha-ağır">Neden bu ihlal sıradan bir sızıntıdan daha ağır?</h2>
+<p>Bir e-posta adresinin ya da şifre özetinin sızması kötüdür ama sınırları bellidir. Şifreyi değiştirirsin, hesabı korursun. Ses kaydı ise değiştirilemez. Bir toplantının kaydı, bir doktor görüşmesi ya da bir iş görüşmesi bir kez açığa çıktıysa geri alınamaz.</p>
+<p>Yapay zeka ise bu riski katlıyor. Plaud gibi bir ürün yalnızca ham sesi saklamıyor. O sesi metne döküyor, sonra da kim ne dedi, hangi kararlar alındı gibi bilgileri özetliyor. Saldırgan için en değerli veri muhtemelen özetler. Saatlerce ses dinlemek zorunda kalmadan, bir toplantının en hassas kısmına birkaç satırda ulaşabiliyor.</p>
+<p>Plaud ayrıca duyurusunda “giderek yaygınlaşan yapay zeka destekli saldırılara” karşı ek savunmalar eklediğini söylüyor. Bu ifade saldırının yapay zekayla yapıldığı anlamına gelmiyor. Şirket saldırı yöntemini açıklamadı. Ama sektörün bu tehdidi ciddiye aldığını gösteriyor.</p>
+<h2 id="geliştirici-olarak-benim-çıkardığım-dersler">Geliştirici olarak benim çıkardığım dersler</h2>
+<p>Ben de kendi projelerimde kullanıcı dosyaları saklayan küçük servisler yazıyorum. Plaud’un saldırıya nasıl uğradığını bilmiyoruz. O yüzden burada “Plaud şunu yanlış yaptı” demeyeceğim. Ama bu olay, ses ya da metin saklayan her ürün için kontrol listemi yeniden gözden geçirmemi sağladı.</p>
+<ol><li><strong>Dosya düzeyinde erişim kaydı tut.</strong> Plaud’un en zorlandığı nokta, her kullanıcıya hangi dosyasının etkilendiğini söyleyebilmek gibi görünüyor. AWS’de S3 için CloudTrail veri olaylarını (data events) açmazsan, hangi nesnenin kim tarafından okunduğunu sonradan kesin olarak bilemeyebilirsin. Bu kayıtların bir maliyeti var. Ama bir ihlal sonrasında kullanıcıya “senin şu üç dosyan okundu” diyebilmek, belirsiz bir “bazı dosyalar” cümlesinden çok daha değerli.</li><li><strong>Erişim anahtarlarını dar tut.</strong> Bir servisin tüm depolamayı okuyabilen tek bir anahtarı varsa, o anahtarın sızması her şeyin sızması demek. IAM rollerini yalnızca gerekli önekle (prefix) ve yalnızca gerekli eylemlerle sınırlamak, olası bir hasarı “sınırlı bir bölüm” ile kısıtlar.</li><li><strong>Kiracı başına şifreleme düşün.</strong> Her çalışma alanı için ayrı şifreleme anahtarı kullanmak (örneğin AWS KMS ile) daha fazla iş demek. Ama bir anahtarın ele geçmesi tüm müşterileri değil, yalnızca bir çalışma alanını etkiler. Uçtan uca şifreleme ise bulutta yapay zeka özeti üretmeyi zorlaştırır. Bu yüzden ürün kararını bilinçli vermek gerekiyor.</li><li><strong>Kısa ömürlü imzalı bağlantılar kullan.</strong> İstemcinin dosyayı indirmesi için üretilen imzalı URL’lerin (presigned URL) süresini dakikalarla sınırlamak, bir bağlantının sızmasını günler süren bir açığa dönüştürmez.</li><li><strong>Veriyi gereğinden uzun saklama.</strong> Ham ses, transkript üretildikten sonra gerçekten gerekli mi? Kullanıcıya otomatik silme seçeneği sunmak, saklanmayan verinin sızamayacağı basit gerçeğine dayanıyor.</li><li><strong>Bildirim planını önceden yaz.</strong> 72 saatlik bir taahhüdün hangi anda başladığını olay sırasında tartışmak istemezsin. “Olası etkinlik tespit edildi” ile “veri etkilendi” arasındaki adımları ve kimin neyi bildireceğini önceden belgelemek, hem hukuki hem de güven açısından fark yaratır.</li></ol>
+<p>Bu listenin çoğu yeni değil. Ama yapay zeka ürünleri, eskiden hiç bu kadar merkezi olarak saklanmayan konuşma verisini tek bir bulutta topluyor. Bu da eski kuralları daha önemli hale getiriyor.</p>
+<h2 id="sonuç">Sonuç</h2>
+<p>Plaud veri ihlali, yapay zeka destekli kayıt cihazlarının kullanıcılara sunduğu kolaylığın bir bedeli olduğunu hatırlatıyor. Şirket erişimi kapattığını, uzmanlarla çalıştığını ve kötüye kullanım kanıtı görmediğini söylüyor. Kaç kişinin etkilendiği ve saldırının nasıl gerçekleştiği ise hâlâ bilinmiyor.</p>
+<p>Plaud kullanıyorsan e-postanı kontrol etmeni, iki adımlı doğrulamayı açmanı ve olayla ilgili beklenmedik mesajlara şüpheyle yaklaşmanı öneririm. Ses ya da metin saklayan bir ürün geliştiriyorsan da bu hafta erişim kayıtlarını ve anahtar yetkilerini bir kez gözden geçirmek iyi bir başlangıç olur.</p>
+</div>
+<section class="sources glass"><h2>Kaynaklar</h2><ul><li><a href="https://security.plaud.ai/notice" rel="noopener" target="_blank">Plaud, Cybersecurity Incident: What You Need to Know</a></li><li><a href="https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/" rel="noopener" target="_blank">9to5Mac, Plaud discloses data breach, says recordings, transcriptions and AI summaries were accessed</a></li><li><a href="https://letsdatascience.com/news/plaud-discloses-breach-of-customer-recordings-transcriptions-a69299a6" rel="noopener" target="_blank">Let’s Data Science, Plaud Discloses Breach of Customer Recordings, Transcriptions and AI Summaries</a></li><li><a href="https://finance.biggo.com/news/91bbb931-ac38-41f5-b750-571e099e8849" rel="noopener" target="_blank">BigGo Finance, Unauthorized Access to AI Voice Recorder Plaud</a></li></ul></section>
+</article>
+</main>
+<footer class="foot"><p>© 2027 Efe Yiğit Kaya. Built and shipped from Eskişehir.</p>
+<nav aria-label="Footer"><a href="https://github.com/YigitEfe-DEV">GitHub</a><a href="/blog/tr/feed.xml">RSS</a><a href="/">efeyigit.me</a></nav></footer>
+</body>
+</html>

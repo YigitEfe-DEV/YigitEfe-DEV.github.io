@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Plaud Data Breach: Recordings and Transcripts Accessed</title>
+<meta name="description" content="Plaud says an intruder accessed recordings, transcripts and AI summaries in its AWS storage. What happened, what users should do, what devs can learn.">
+<meta name="author" content="Efe Yiğit Kaya">
+<link rel="canonical" href="https://efeyigit.me/blog/en/plaud-data-breach-recordings-transcripts/">
+<link rel="alternate" hreflang="en" href="https://efeyigit.me/blog/en/plaud-data-breach-recordings-transcripts/"><link rel="alternate" hreflang="tr" href="https://efeyigit.me/blog/tr/plaud-data-breach-recordings-transcripts/"><link rel="alternate" hreflang="x-default" href="https://efeyigit.me/blog/en/plaud-data-breach-recordings-transcripts/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="efeyigit.me">
+<meta property="og:title" content="Plaud data breach: AI recorder’s recordings and transcripts accessed, lessons for developers">
+<meta property="og:description" content="Plaud says an intruder accessed recordings, transcripts and AI summaries in its AWS storage. What happened, what users should do, what devs can learn.">
+<meta property="og:url" content="https://efeyigit.me/blog/en/plaud-data-breach-recordings-transcripts/">
+<meta property="og:image" content="https://efeyigit.me/blog/media/plaud-data-breach-recordings-transcripts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An unlocked cloud icon above three files with sound waves on a dark background, next to the headline “Plaud breach: recordings, transcripts, AI summaries accessed”.">
+<meta name="twitter:image:alt" content="An unlocked cloud icon above three files with sound waves on a dark background, next to the headline “Plaud breach: recordings, transcripts, AI summaries accessed”.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plaud data breach: AI recorder’s recordings and transcripts accessed, lessons for developers">
+<meta name="twitter:description" content="Plaud says an intruder accessed recordings, transcripts and AI summaries in its AWS storage. What happened, what users should do, what devs can learn.">
+<meta name="twitter:image" content="https://efeyigit.me/blog/media/plaud-data-breach-recordings-transcripts.png">
+<link rel="alternate" type="application/rss+xml" title="efeyigit.me blog (en)" href="https://efeyigit.me/blog/en/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap">
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="article:published_time" content="2027-01-02T09:45:00+03:00"><meta property="article:modified_time" content="2027-01-02T09:45:00+03:00"><meta property="article:tag" content="data breach"><meta property="article:tag" content="cybersecurity"><meta property="article:tag" content="Plaud"><meta property="article:tag" content="AI"><meta property="article:tag" content="AWS"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Plaud data breach: AI recorder’s recordings and transcripts accessed, lessons for developers", "description": "Plaud says an intruder accessed recordings, transcripts and AI summaries in its AWS storage. What happened, what users should do, what devs can learn.", "image": ["https://efeyigit.me/blog/media/plaud-data-breach-recordings-transcripts.png"], "datePublished": "2027-01-02T09:45:00+03:00", "dateModified": "2027-01-02T09:45:00+03:00", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://efeyigit.me/#person", "name": "Efe Yiğit Kaya", "url": "https://efeyigit.me/", "sameAs": ["https://github.com/YigitEfe-DEV", "https://www.linkedin.com/in/efe-yigit-kaya-250392271/"]}, "publisher": {"@type": "Person", "@id": "https://efeyigit.me/#person", "name": "Efe Yiğit Kaya", "url": "https://efeyigit.me/", "sameAs": ["https://github.com/YigitEfe-DEV", "https://www.linkedin.com/in/efe-yigit-kaya-250392271/"]}, "url": "https://efeyigit.me/blog/en/plaud-data-breach-recordings-transcripts/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://efeyigit.me/blog/en/plaud-data-breach-recordings-transcripts/"}, "isPartOf": {"@type": "Blog", "@id": "https://efeyigit.me/blog/en/#blog", "name": "Blog: daily tech news, explained", "url": "https://efeyigit.me/blog/en/"}, "keywords": "data breach, cybersecurity, Plaud, AI, AWS", "wordCount": 1471, "workTranslation": {"@type": "BlogPosting", "url": "https://efeyigit.me/blog/tr/plaud-data-breach-recordings-transcripts/", "inLanguage": "tr"}, "citation": ["https://security.plaud.ai/notice", "https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/", "https://letsdatascience.com/news/plaud-discloses-breach-of-customer-recordings-transcriptions-a69299a6", "https://finance.biggo.com/news/91bbb931-ac38-41f5-b750-571e099e8849"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "efeyigit.me", "item": "https://efeyigit.me/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://efeyigit.me/blog/en/"}, {"@type": "ListItem", "position": 3, "name": "Plaud data breach: AI recorder’s recordings and transcripts accessed, lessons for developers", "item": "https://efeyigit.me/blog/en/plaud-data-breach-recordings-transcripts/"}]}</script>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("motion")</script>
+<script src="/blog/lang.js" defer></script>
+</head>
+<body data-lang="en" data-alt="/blog/tr/plaud-data-breach-recordings-transcripts/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav__capsule">
+<a class="nav__brand" href="/" aria-label="Efe Yiğit Kaya">Efe</a>
+<nav class="nav__links" aria-label="Blog">
+<a href="/">Home</a><a href="/#projects">Projects</a><a href="/blog/en/" aria-current="page">Blog</a>
+</nav>
+<a class="nav__lang" href="/blog/tr/plaud-data-breach-recordings-transcripts/" hreflang="tr" lang="tr" data-set-lang="tr">Türkçe</a>
+</div></header>
+<main id="main" class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/en/">← Back to the blog</a></nav>
+<article class="post">
+<header>
+<p class="meta"><time datetime="2027-01-02T09:45:00+03:00">2 January 2027</time> · 7 min read</p>
+<h1>Plaud data breach: AI recorder’s recordings and transcripts accessed, lessons for developers</h1>
+<p class="lead">Plaud says an intruder accessed recordings, transcripts and AI summaries in its AWS storage. What happened, what users should do, what devs can learn.</p>
+<div class="tags"><a class="tag" href="/blog/en/tag/data-breach/">data breach</a><a class="tag" href="/blog/en/tag/cybersecurity/">cybersecurity</a><a class="tag" href="/blog/en/tag/plaud/">Plaud</a><a class="tag" href="/blog/en/tag/ai/">AI</a><a class="tag" href="/blog/en/tag/aws/">AWS</a></div>
+</header>
+<figure class="cover glass"><img src="/blog/media/plaud-data-breach-recordings-transcripts.png" alt="An unlocked cloud icon above three files with sound waves on a dark background, next to the headline “Plaud breach: recordings, transcripts, AI summaries accessed”." width="1200" height="630" fetchpriority="high" decoding="async"></figure>
+<div class="prose">
+<p>The Plaud data breach is the first big security story of 2027. Plaud, the company behind AI-powered note-taking and voice recording devices, said in a security notice published on December 31, 2026 that an unauthorized actor accessed certain recordings, transcriptions and AI-generated summaries belonging to a subset of its customers. According to the company, the access happened in “a limited portion” of its AWS cloud storage.</p>
+<p>In this post I’ll sum up what we actually know, based on Plaud’s own notice and the reporting around it. Then I’ll cover what you can do if you use Plaud. Finally, as a developer who builds open-source tools in TypeScript and Rust, I’ll share the lessons I’m taking from this for any AI product that stores audio or text.</p>
+<h2 id="what-happened-in-the-plaud-data-breach">What happened in the Plaud data breach?</h2>
+<p>Here is the timeline from Plaud’s <a href="https://security.plaud.ai/notice" rel="noopener" target="_blank">official security notice</a>:</p>
+<ul><li><strong>December 15, 2026:</strong> Plaud discovered potential unauthorized activity in a limited portion of its AWS cloud storage. It shut down the access, notified law enforcement and brought in independent cybersecurity experts.</li><li><strong>December 31, 2026:</strong> The company determined that certain files belonging to a subset of customer workspaces were affected, published the notice and began emailing customers in stages.</li></ul>
+<p>The data involved is voice recordings, the transcripts of those recordings and AI-generated summaries. In Plaud’s words, “the information affected varies by individual.” The company also says: “To date, we have no evidence that the affected data has been misused in any way.”</p>
+<p>A lot is still unknown. Reporting from <a href="https://letsdatascience.com/news/plaud-discloses-breach-of-customer-recordings-transcriptions-a69299a6" rel="noopener" target="_blank">Let’s Data Science</a> and <a href="https://finance.biggo.com/news/91bbb931-ac38-41f5-b750-571e099e8849" rel="noopener" target="_blank">BigGo Finance</a> lists what Plaud hasn’t disclosed:</p>
+<ul><li>How many customers or files were affected</li><li>How the intruder got into the storage</li><li>Whether any data left the company’s systems</li><li>Which specific files each user lost control of</li></ul>
+<p>That last point matters most to users right now. As <a href="https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/" rel="noopener" target="_blank">9to5Mac reports</a>, signing in to the notice portal doesn’t yet show which files were affected. Plaud says it will deliver file-specific details inside the Plaud app soon and calls this its top priority.</p>
+<h2 id="how-ai-note-taking-products-handle-your-data">How AI note-taking products handle your data</h2>
+<p>Most products in this space follow a similar flow. A device or app records audio, the recording is uploaded to the cloud, a speech recognition model turns it into text, and a language model then produces a summary, action items or meeting notes. The results live in the user’s account, in the cloud as well.</p>
+<p>The upside of this design is obvious: strong models can’t run on a tiny wearable, so they run on servers. The downside comes from the same place. Months of a person’s meetings, calls and notes end up in a single storage service. Anyone who reaches part of that storage can see the audio, its transcript and its summary at once. It’s no accident that those are exactly the three kinds of data named in Plaud’s notice.</p>
+<h2 id="the-16-days-between-detection-and-notice">The 16 days between detection and notice</h2>
+<p>The detail that drew the most attention is the gap: Plaud detected the activity on December 15 and started notifying customers on December 31. The company says it needed that time to accurately identify who was affected and how far the incident reached.</p>
+<p>BigGo Finance points out something worth knowing. Plaud’s data processing addendum for business customers promises written notice of security incidents “without delay” and within 72 hours. Plaud hasn’t said when it considers that 72-hour clock to have started: at the first sign of “potential unauthorized activity” on December 15, or at the December 31 finding that files were affected.</p>
+<p>For business customers this isn’t academic. Plaud describes itself as a data processor for personal data it handles on customers’ behalf. A company running a Plaud Team workspace has its own notification duties toward its clients and regulators. Plaud says it has contacted team workspace administrators directly and asks team members to reach out to their admin.</p>
+<h2 id="what-to-do-if-you-use-plaud">What to do if you use Plaud</h2>
+<p>Plaud’s notice gives a few clear steps:</p>
+<ul><li><strong>Check your inbox:</strong> Plaud is sending its notices in stages, so check your spam folder too, and compare the sender with the official address listed in the notice.</li><li><strong>Be wary of unexpected messages:</strong> Scammers often use incidents like this as cover. Plaud says: “We will never ask you to send us your password, verification code or full payment details.”</li><li><strong>Turn on two-step verification:</strong> It’s available in account settings at no extra cost.</li><li><strong>Use only official addresses:</strong> Don’t click links in an unexpected email; check Plaud’s official domains and support page in the notice itself.</li></ul>
+<p>Plaud is also offering compensation. Affected personal workspaces get 90 days of membership at no cost: Pro for Starter users, or 90 extra days on an existing Pro or Unlimited plan. Affected Team workspaces get a 90-day extension. The standard refund policy still applies.</p>
+<p>One more point on training data. Plaud says it doesn’t use customer data to train its AI models by default and doesn’t let its sub-processors do so either, though customers can opt in. BigGo Finance notes, however, that Plaud hasn’t explained how its “Private Cloud Sync” setting relates to the accessed data, and it hasn’t said that users with sync turned off are safe.</p>
+<h2 id="why-this-is-worse-than-a-typical-leak">Why this is worse than a typical leak</h2>
+<p>A leaked email address or password hash is bad, but it’s bounded. You change the password and move on. A voice recording can’t be changed. Once a meeting, a doctor’s call or a job interview is exposed, it stays exposed.</p>
+<p>AI makes this sharper. A product like Plaud doesn’t just store raw audio. It transcribes it and then distills who said what and what was decided. For an attacker, the summaries are probably the most valuable part: no need to listen to hours of audio when the most sensitive moment of a meeting is right there in a few lines.</p>
+<p>Plaud also says it has added defenses against “increasingly common AI-driven attacks.” That doesn’t mean this attack used AI; the company hasn’t said how it happened. But it shows the industry is taking that threat seriously.</p>
+<h2 id="lessons-i-m-taking-as-a-developer">Lessons I’m taking as a developer</h2>
+<p>I build small services that store user files in my own projects, so this one hit close. We don’t know how Plaud’s storage was accessed, so I won’t claim Plaud did any particular thing wrong. But the incident made me go back over my checklist for any product that keeps audio or text.</p>
+<ol><li><strong>Log access at the file level.</strong> The hardest part for Plaud seems to be telling each user exactly which files were touched. On AWS, if you don’t enable CloudTrail data events for S3, you may never know for sure which objects were read and by whom. Those logs cost money. After a breach, though, being able to say “these three files of yours were read” is worth far more than a vague “some files.”</li><li><strong>Keep credentials narrow.</strong> If one service key can read your whole bucket, leaking that key leaks everything. Scoping IAM roles to specific prefixes and only the actions they need is what keeps an incident to “a limited portion.”</li><li><strong>Consider per-tenant encryption.</strong> A separate encryption key per workspace, for example with AWS KMS, is more work. But a compromised key then exposes one workspace, not every customer. End-to-end encryption would make cloud-side AI summaries much harder, so this is a product decision to make on purpose, not by default.</li><li><strong>Use short-lived presigned URLs.</strong> Limiting download links to minutes means a leaked link doesn’t become a days-long hole.</li><li><strong>Don’t keep data longer than you need it.</strong> Do you really need the raw audio once the transcript exists? Offering automatic deletion rests on a simple truth: data you don’t store can’t leak.</li><li><strong>Write your notification plan before you need it.</strong> You don’t want to debate when a 72-hour clock started in the middle of an incident. Documenting the steps from “potential activity detected” to “data affected,” and who tells whom, makes a real difference for both legal exposure and trust.</li></ol>
+<p>None of this is new. But AI products are pulling conversation data into central clouds at a scale we’ve never had before, and that makes the old rules matter more.</p>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>The Plaud data breach is a reminder that the convenience of AI recording devices has a cost. Plaud says it has shut down the access, worked with outside experts and seen no evidence of misuse. How many people were affected, and how the intruder got in, is still unknown.</p>
+<p>If you use Plaud, I suggest checking your email, turning on two-step verification and treating unexpected messages about the incident with suspicion. If you build a product that stores audio or text, this week is a good time to review your access logs and key permissions.</p>
+</div>
+<section class="sources glass"><h2>Sources</h2><ul><li><a href="https://security.plaud.ai/notice" rel="noopener" target="_blank">Plaud, Cybersecurity Incident: What You Need to Know</a></li><li><a href="https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/" rel="noopener" target="_blank">9to5Mac, Plaud discloses data breach, says recordings, transcriptions and AI summaries were accessed</a></li><li><a href="https://letsdatascience.com/news/plaud-discloses-breach-of-customer-recordings-transcriptions-a69299a6" rel="noopener" target="_blank">Let’s Data Science, Plaud Discloses Breach of Customer Recordings, Transcriptions and AI Summaries</a></li><li><a href="https://finance.biggo.com/news/91bbb931-ac38-41f5-b750-571e099e8849" rel="noopener" target="_blank">BigGo Finance, Unauthorized Access to AI Voice Recorder Plaud</a></li></ul></section>
+</article>
+</main>
+<footer class="foot"><p>© 2027 Efe Yiğit Kaya. Built and shipped from Eskişehir.</p>
+<nav aria-label="Footer"><a href="https://github.com/YigitEfe-DEV">GitHub</a><a href="/blog/en/feed.xml">RSS</a><a href="/">efeyigit.me</a></nav></footer>
+</body>
+</html>

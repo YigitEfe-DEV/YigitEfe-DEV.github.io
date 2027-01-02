@@ -1,5 +1,41 @@
 [
  {
+  "slug": "leaderboardcoup-skills-sh-fake-ai-agent-skills-infostealer",
+  "date": "2027-01-02T15:45:00+03:00",
+  "langs": [
+   "en",
+   "tr"
+  ],
+  "title": {
+   "en": "LeaderboardCoup: 10,000 fake AI agent skills on skills.sh pushed an infostealer onto developer machines",
+   "tr": "LeaderboardCoup: skills.sh’teki 10.000 sahte yapay zeka skill’i ajanlara bilgi çalıcı kurdurdu"
+  }
+ },
+ {
+  "slug": "plaud-data-breach-recordings-transcripts",
+  "date": "2027-01-02T09:45:00+03:00",
+  "langs": [
+   "en",
+   "tr"
+  ],
+  "title": {
+   "en": "Plaud data breach: AI recorder’s recordings and transcripts accessed, lessons for developers",
+   "tr": "Plaud veri ihlali: Yapay zeka ses kaydedicisinin kayıtlarına erişildi, geliştiriciler için dersler"
+  }
+ },
+ {
+  "slug": "gemini-flash-api-price-increase-january-2027",
+  "date": "2027-01-02T03:45:00+03:00",
+  "langs": [
+   "en",
+   "tr"
+  ],
+  "title": {
+   "en": "Gemini Flash API prices doubled on January 1, 2027: what developers pay now and what to do about it",
+   "tr": "Gemini Flash API fiyatları 1 Ocak’ta iki katına çıktı: Geliştiriciler için yeni maliyetler ve seçenekler"
+  }
+ },
+ {
   "slug": "new-us-ai-laws-january-2027-developers",
   "date": "2027-01-01T21:45:00+03:00",
   "langs": [
